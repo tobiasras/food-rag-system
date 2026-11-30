@@ -1,0 +1,181 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix recipe: <https://example.org/recipe/> .
+@prefix schema: <https://schema.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+recipe:RecipeShape
+    a sh:NodeShape ;
+    sh:name "Recipe shape"@en ;
+    sh:targetClass recipe:Recipe ;
+    sh:property [
+        sh:path schema:name ;
+        sh:name "name"@en ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:name "URL"@en ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:sourceName ;
+        sh:name "source name"@en ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:servings ;
+        sh:name "servings"@en ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:totalCalories ;
+        sh:name "total calories"@en ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:totalWeightGrams ;
+        sh:name "total weight in grams"@en ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:ingredientUsage ;
+        sh:name "ingredient usage"@en ;
+        sh:class recipe:IngredientUsage ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:nutrientAmount ;
+        sh:name "nutrient amount"@en ;
+        sh:class recipe:NutrientAmount ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path recipe:hasCuisine ;
+        sh:class recipe:Cuisine ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path recipe:hasMealType ;
+        sh:class recipe:MealType ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path recipe:hasDishType ;
+        sh:class recipe:DishType ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path recipe:hasDietaryLabel ;
+        sh:class recipe:DietaryLabel ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path recipe:hasHealthLabel ;
+        sh:class recipe:HealthLabel ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path recipe:hasCaution ;
+        sh:class recipe:Caution ;
+        sh:nodeKind sh:IRI ;
+    ] .
+
+recipe:IngredientUsageShape
+    a sh:NodeShape ;
+    sh:name "Ingredient usage shape"@en ;
+    sh:targetClass recipe:IngredientUsage ;
+    sh:property [
+        sh:path recipe:ingredient ;
+        sh:name "ingredient"@en ;
+        sh:class recipe:Ingredient ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:quantity ;
+        sh:name "quantity"@en ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:unit ;
+        sh:name "unit"@en ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:ingredientWeightGrams ;
+        sh:name "ingredient weight in grams"@en ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:ingredientText ;
+        sh:name "original ingredient text"@en ;
+        sh:datatype rdf:langString ;
+        sh:maxCount 1 ;
+    ] .
+
+recipe:NutrientAmountShape
+    a sh:NodeShape ;
+    sh:name "Nutrient amount shape"@en ;
+    sh:targetClass recipe:NutrientAmount ;
+    sh:property [
+        sh:path recipe:nutrient ;
+        sh:name "nutrient"@en ;
+        sh:class recipe:Nutrient ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:amount ;
+        sh:name "amount"@en ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:nutrientUnit ;
+        sh:name "nutrient unit"@en ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+    ] ;
+    sh:property [
+        sh:path recipe:dailyValuePercent ;
+        sh:name "daily value percentage"@en ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+    ] .
+
+recipe:NutrientShape
+    a sh:NodeShape ;
+    sh:name "Nutrient shape"@en ;
+    sh:targetClass recipe:Nutrient ;
+    sh:property [
+        sh:path recipe:nutrientCode ;
+        sh:name "nutrient code"@en ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+    ] .

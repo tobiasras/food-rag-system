@@ -14,9 +14,21 @@ venv/
 # Editors and OS
 .idea/
 .vscode/
+.vs/
+.cursor/
+.fleet/
+.history/
+*.iml
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
 .DS_Store
 Thumbs.db
 
-
-data/*.csv
+data/**/*.parquet
+data/**/*.csv
+data/**/*.nt
+data/vectors/
 notes/

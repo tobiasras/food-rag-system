@@ -37,12 +37,13 @@ services:
     image: secoresearch/fuseki:6.2.0
     environment:
       ADMIN_PASSWORD: ${FUSEKI_ADMIN_PASSWORD:-admin}
-      ENABLE_UPDATE: "true"
-      ENABLE_DATA_WRITE: "true"
+      JAVA_TOOL_OPTIONS: -Xms512m -Xmx${FUSEKI_HEAP:-4g}
     ports:
       - "${FUSEKI_PORT:-3030}:3030"
     volumes:
       - fuseki_data:/fuseki-base/databases
+      - ./fuseki/assembler.ttl:/fuseki-base/configuration/assembler.ttl:ro
+      - ./data/knowledge_graph:/data/knowledge_graph:ro
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:3030/$$/ping"]
       interval: 5s
