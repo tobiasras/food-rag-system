@@ -21,7 +21,7 @@ if [ "$load_only" -eq 0 ]; then
 
     echo ""
     echo "==> Create data/vectors/recipes.parquet"
-    python3 scripts/setup_vector_db/create_vectors.py
+    python3 scripts/embeddings/create_embeddings.py
 fi
 
 echo ""
