@@ -12,7 +12,7 @@ def to_user(row: dict) -> User:
     return User(id=str(row["id"]), email=row["email"])
 
 
-async def post(email: str, password: str) -> User:
+async def create(email: str, password: str) -> User:
     async with pool.connection() as conn:
         cur = await conn.execute(
             """
@@ -26,7 +26,7 @@ async def post(email: str, password: str) -> User:
     return to_user(row)
 
 
-async def get(user_id: str) -> User | None:
+async def fetch(user_id: str) -> User | None:
     async with pool.connection() as conn:
         cur = await conn.execute(
             "SELECT id, email FROM users WHERE id = %s",
@@ -52,7 +52,7 @@ async def update(
         params.append(hash_password(password))
 
     if not sets:
-        return await get(user_id)
+        return await fetch(user_id)
 
     sets.append("updated_at = now()")
     params.append(user_id)

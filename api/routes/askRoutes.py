@@ -1,0 +1,20 @@
+
+
+from fastapi import APIRouter, Query
+from fastapi.responses import JSONResponse
+
+from pipeline.rag import answer
+
+router = APIRouter(prefix="/ask", tags=["ask"])
+
+@router.get("")
+async def ask(
+    q: str = Query(min_length=1),
+) -> dict:
+
+    result = await answer(q)
+
+    return {
+        "q": q,
+        "results": result,
+    }

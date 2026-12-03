@@ -2,9 +2,11 @@ from contextlib import asynccontextmanager
 
 from config import EMBEDDING_MODEL_NAME
 
-from routes.health import router as health_router
-from routes.search import router as search_router
-from routes.users import router as users_router
+from routes.healthRoutes import router as healthRoutes
+from routes.searchRoutes import router as searchRoutes
+from routes.usersRoutes import router as usersRoutes
+from routes.askRoutes import router as askRoutes
+from routes.graphRoutes import router as graphRoutes
 
 from tools.llm import close as close_llm
 from tools.embedder import embed
@@ -37,6 +39,8 @@ async def test(text):
     return {"text": text, "size": len(vector), "vector": vector}
 
 
-app.include_router(health_router)
-app.include_router(search_router)
-app.include_router(users_router)
+app.include_router(healthRoutes)
+app.include_router(searchRoutes)
+app.include_router(usersRoutes)
+app.include_router(askRoutes)
+app.include_router(graphRoutes)

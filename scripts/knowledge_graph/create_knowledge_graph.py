@@ -140,7 +140,7 @@ def add_ingredients(graph, recipe_node, row):
         graph.add((usage_node, RDF.type, RECIPE.IngredientUsage))
         graph.add((usage_node, RECIPE.ingredient, ingredient_node))
         graph.add((ingredient_node, RDF.type, RECIPE.Ingredient))
-        graph.add((ingredient_node, RDFS.label, Literal(str(food), lang="en")))
+        graph.add((ingredient_node, RDFS.label, Literal(normalized_key(food), lang="en")))
 
         add_optional_decimal(graph, usage_node, RECIPE.quantity, ingredient_data.get("quantity"))
         add_optional_decimal(
