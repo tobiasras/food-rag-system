@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query
 
-from tools.embedder import embed
-from tools.qdrant import COLLECTION, client
+from clients.embedder import embed
+from clients.qdrant import COLLECTION, client
 
 router = APIRouter(prefix="/search", tags=["search"])
 

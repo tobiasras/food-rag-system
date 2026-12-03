@@ -1,7 +1,7 @@
 import bcrypt
 
 from models.user import User
-from tools.postgres import pool
+from clients.postgres import pool
 
 
 def hash_password(password: str) -> str:

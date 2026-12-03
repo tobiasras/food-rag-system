@@ -48,8 +48,6 @@ class Recipe(BaseModel):
         lines = [f"Name: {self.name}", f"IRI: {self.iri}"]
         if self.source:
             lines.append(f"Source: {self.source}")
-        if self.url:
-            lines.append(f"URL: {self.url}")
         if self.servings is not None:
             lines.append(f"Servings: {_number(self.servings)}")
         if self.total_calories is not None:

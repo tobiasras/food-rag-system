@@ -1,7 +1,7 @@
 import asyncio
 
 from models.recipe import Ingredient, Recipe
-from tools.fusiki import PREFIXES, query, rows
+from clients.fusiki import PREFIXES, query, rows
 
 _INVALID_IRI_CHARS = set('<>"{}|^`\\ \n\r\t')
 

@@ -12,9 +12,10 @@ async def ask(
     q: str = Query(min_length=1),
 ) -> dict:
 
-    result = await answer(q)
+    result, tools = await answer(q)
 
     return {
         "q": q,
+        "tools": tools,
         "results": result,
     }

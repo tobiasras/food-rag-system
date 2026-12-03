@@ -1,118 +1,60 @@
-
 import json
 
-from pydoc import resolve
-from tools.fusiki import client as knowledge_graph_client
-from tools.qdrant import COLLECTION, client as vector_search_client
-from tools.embedder import embed
-from tools.llm import complete
+from clients.llm import complete
 
-from repository.GraphRepo import resolveIRI
-
-SEARCH_RECIPES_TOOL = {
-    "type": "function",
-    "function": {
-        "name": "search_recipes",
-        "description": (
-            "Search the recipe collection by dish name or description. "
-            "Returns matching recipes with ingredients and diet labels. "
-            "Use this only when the question needs recipes from the collection."
-        ),
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "q": {
-                    "type": "string",
-                    "description": "Dish name or short description to search for.",
-                }
-            },
-            "required": ["q"],
-        },
-    },
-}
+from tools.query_recipes import QUERY_RECIPES_TOOL, query_recipes
+from tools.search_recipes import SEARCH_RECIPES_TOOL, search_recipes
 
 
-
-async def retrieve(q: str) -> str:
+async def retrieve(q: str) -> list[dict]:
     """Let the model search recipes when the question needs them."""
-    
     response = await complete(
         [
             {
                 "role": "system",
                 "content": (
-                    "Decide if this question needs a recipe lookup. "
-                    "Call search_recipes when it does. "
-                    "If it does not, do not call a tool."
+                    "Decide how to look up recipes. "
+                    "Call search_recipes for a dish name or a loose description. "
+                    "Call query_recipes when the question states ingredients, a cuisine, "
+                    "a meal or dish type, a diet or health label, a caution, or a calorie limit. "
+                    "Call both when the question needs a dish and a hard constraint. "
+                    "If the question needs no recipes, do not call a tool."
                 ),
             },
             {"role": "user", "content": q},
         ],
-        [SEARCH_RECIPES_TOOL],
+        [SEARCH_RECIPES_TOOL, QUERY_RECIPES_TOOL],
     )
 
-    message = response.choices[0].message # reply 
-    
-    if not message.tool_calls:
-        return ""
+    message = response.choices[0].message
 
-    blocks = [
-        await _run_search(call.function.name, call.function.arguments, q)
+    if not message.tool_calls:
+        return []
+
+    return [
+        await _run_tool(call.function.name, call.function.arguments, q)
         for call in message.tool_calls
     ]
 
-    return "\n\n".join(block for block in blocks if block)
 
-
-
-
-async def _search_recipes(q: str) -> str:
-    vector = await embed(q)
-
-    found = await vector_search_client.query_points(
-        collection_name=COLLECTION,
-        query=vector,
-        limit=5,
-    )
-
-    blocks: list[str] = []
-    
-    for point in found.points:
-        iri = (point.payload or {}).get("recipe_iri")
-
-        if not iri:
-            continue
-
-        recipe = await resolveIRI(iri)
-        
-        if recipe is None:
-            continue
-
-        blocks.append(f"Score: {point.score}\n{recipe.to_context()}")
-
-    return "\n\n".join(blocks)
-
-
-
-
-async def _run_search(name: str, arguments: str, question: str) -> str:
-    if name != "search_recipes":
-        return ""
+async def _run_tool(name: str, arguments: str, question: str) -> dict:
     try:
         payload = json.loads(arguments or "{}")
     except json.JSONDecodeError:
-        return ""
-    query = payload.get("q") or question
-    return await _search_recipes(query)
+        return {"name": name, "arguments": arguments, "result": ""}
 
+    if not isinstance(payload, dict):
+        return {"name": name, "arguments": payload, "result": ""}
 
+    if name == "search_recipes":
+        query = payload.get("q") or question
+        arguments_used = {"q": query}
+        result = await search_recipes(query)
+    elif name == "query_recipes":
+        arguments_used = payload
+        result = await query_recipes(payload)
+    else:
+        arguments_used = payload
+        result = ""
 
-
-
-
-
-
-
-async def _query_recipes():
-
-    ...
+    return {"name": name, "arguments": arguments_used, "result": result}
