@@ -12,7 +12,7 @@ recipe:ontology a owl:Ontology ;
     rdfs:label "Opskriftsontologi"@da ;
     rdfs:comment "An ontology for recipes, ingredients, nutrition, classifications, and dietary information."@en ;
     rdfs:comment "En ontologi for opskrifter, ingredienser, ernæring, klassifikationer og kostoplysninger."@da ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.2.0" .
 
 #################################################################
 # Classes
@@ -55,13 +55,9 @@ recipe:DishType a owl:Class ;
     rdfs:label "Dish type"@en ;
     rdfs:label "Rettype"@da .
 
-recipe:DietaryLabel a owl:Class ;
-    rdfs:label "Dietary label"@en ;
-    rdfs:label "Kostmærkning"@da .
-
-recipe:HealthLabel a owl:Class ;
-    rdfs:label "Health label"@en ;
-    rdfs:label "Sundhedsmærkning"@da .
+recipe:Diet a owl:Class ;
+    rdfs:label "Diet"@en ;
+    rdfs:label "Kost"@da .
 
 recipe:Caution a owl:Class ;
     rdfs:label "Caution"@en ;
@@ -113,17 +109,11 @@ recipe:hasDishType a owl:ObjectProperty ;
     rdfs:domain recipe:Recipe ;
     rdfs:range recipe:DishType .
 
-recipe:hasDietaryLabel a owl:ObjectProperty ;
-    rdfs:label "has dietary label"@en ;
-    rdfs:label "har kostmærkning"@da ;
+recipe:hasDiet a owl:ObjectProperty ;
+    rdfs:label "has diet"@en ;
+    rdfs:label "har kost"@da ;
     rdfs:domain recipe:Recipe ;
-    rdfs:range recipe:DietaryLabel .
-
-recipe:hasHealthLabel a owl:ObjectProperty ;
-    rdfs:label "has health label"@en ;
-    rdfs:label "har sundhedsmærkning"@da ;
-    rdfs:domain recipe:Recipe ;
-    rdfs:range recipe:HealthLabel .
+    rdfs:range recipe:Diet .
 
 recipe:hasCaution a owl:ObjectProperty ;
     rdfs:label "has caution"@en ;

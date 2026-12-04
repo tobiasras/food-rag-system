@@ -108,11 +108,8 @@ WHERE {{
     {iri_ref} recipe:hasDishType ?node .
     BIND("dish_type" AS ?kind)
   }} UNION {{
-    {iri_ref} recipe:hasDietaryLabel ?node .
-    BIND("dietary_label" AS ?kind)
-  }} UNION {{
-    {iri_ref} recipe:hasHealthLabel ?node .
-    BIND("health_label" AS ?kind)
+    {iri_ref} recipe:hasDiet ?node .
+    BIND("diet" AS ?kind)
   }} UNION {{
     {iri_ref} recipe:hasCaution ?node .
     BIND("caution" AS ?kind)
@@ -150,7 +147,6 @@ async def resolveIRI(iri: str) -> Recipe | None:
         cuisines=_labels(label_rows, "cuisine"),
         meal_types=_labels(label_rows, "meal_type"),
         dish_types=_labels(label_rows, "dish_type"),
-        dietary_labels=_labels(label_rows, "dietary_label"),
-        health_labels=_labels(label_rows, "health_label"),
+        diets=_labels(label_rows, "diet"),
         cautions=_labels(label_rows, "caution"),
         )

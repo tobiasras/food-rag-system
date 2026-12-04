@@ -112,8 +112,8 @@ def add_classifications(graph, recipe_node, row):
         ("cuisine_type", RECIPE.hasCuisine, RECIPE.Cuisine, "cuisine"),
         ("meal_type", RECIPE.hasMealType, RECIPE.MealType, "meal-type"),
         ("dish_type", RECIPE.hasDishType, RECIPE.DishType, "dish-type"),
-        ("diet_labels", RECIPE.hasDietaryLabel, RECIPE.DietaryLabel, "dietary-label"),
-        ("health_labels", RECIPE.hasHealthLabel, RECIPE.HealthLabel, "health-label"),
+        ("diet_labels", RECIPE.hasDiet, RECIPE.Diet, "diet"),
+        ("health_labels", RECIPE.hasDiet, RECIPE.Diet, "diet"),
         ("cautions", RECIPE.hasCaution, RECIPE.Caution, "caution"),
     ]
 

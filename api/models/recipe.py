@@ -40,8 +40,7 @@ class Recipe(BaseModel):
     cuisines: list[str] = []
     meal_types: list[str] = []
     dish_types: list[str] = []
-    dietary_labels: list[str] = []
-    health_labels: list[str] = []
+    diets: list[str] = []
     cautions: list[str] = []
 
     def to_context(self) -> str:
@@ -60,10 +59,8 @@ class Recipe(BaseModel):
             lines.append(f"Meal type: {', '.join(self.meal_types)}")
         if self.dish_types:
             lines.append(f"Dish type: {', '.join(self.dish_types)}")
-        if self.dietary_labels:
-            lines.append(f"Diet: {', '.join(self.dietary_labels)}")
-        if self.health_labels:
-            lines.append(f"Health: {', '.join(self.health_labels)}")
+        if self.diets:
+            lines.append(f"Diet: {', '.join(self.diets)}")
         if self.cautions:
             lines.append(f"Cautions: {', '.join(self.cautions)}")
         if self.ingredients:

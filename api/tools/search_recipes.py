@@ -17,6 +17,10 @@ SEARCH_RECIPES_TOOL = {
                 "q": {
                     "type": "string",
                     "description": "Dish name or short description to search for.",
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "How many recipes will be included in search"
                 }
             },
             "required": ["q"],
@@ -25,13 +29,13 @@ SEARCH_RECIPES_TOOL = {
 }
 
 
-async def search_recipes(q: str) -> str:
+async def search_recipes(q: str, limit=5) -> str:
     vector = await embed(q)
 
     found = await vector_search_client.query_points(
         collection_name=COLLECTION,
         query=vector,
-        limit=5,
+        limit=limit,
     )
 
     blocks: list[str] = []

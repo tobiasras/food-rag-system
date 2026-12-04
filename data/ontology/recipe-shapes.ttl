@@ -77,13 +77,8 @@ recipe:RecipeShape
         sh:nodeKind sh:IRI ;
     ] ;
     sh:property [
-        sh:path recipe:hasDietaryLabel ;
-        sh:class recipe:DietaryLabel ;
-        sh:nodeKind sh:IRI ;
-    ] ;
-    sh:property [
-        sh:path recipe:hasHealthLabel ;
-        sh:class recipe:HealthLabel ;
+        sh:path recipe:hasDiet ;
+        sh:class recipe:Diet ;
         sh:nodeKind sh:IRI ;
     ] ;
     sh:property [

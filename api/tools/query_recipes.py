@@ -10,7 +10,7 @@ QUERY_RECIPES_TOOL = {
         "description": (
             "Query the recipe knowledge graph with structured constraints. "
             "Use this for ingredients, cuisine, meal type, dish type, "
-            "diet or health labels, cautions, or a calorie limit. "
+            "diets, cautions, or a calorie limit. "
             "Every supplied filter must match. "
             "max_calories is the total for the whole recipe, not per serving."
         ),
@@ -30,8 +30,11 @@ QUERY_RECIPES_TOOL = {
                 "cuisines": {"type": "array", "items": {"type": "string"}},
                 "meal_types": {"type": "array", "items": {"type": "string"}},
                 "dish_types": {"type": "array", "items": {"type": "string"}},
-                "dietary_labels": {"type": "array", "items": {"type": "string"}},
-                "health_labels": {"type": "array", "items": {"type": "string"}},
+                "diets": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Diets the recipe must have, such as vegan or low-carb. All of them are required.",
+                },
                 "exclude_cautions": {
                     "type": "array",
                     "items": {"type": "string"},
@@ -50,8 +53,7 @@ LABEL_FILTERS = [
     ("cuisines", "recipe:hasCuisine", False),
     ("meal_types", "recipe:hasMealType", False),
     ("dish_types", "recipe:hasDishType", False),
-    ("dietary_labels", "recipe:hasDietaryLabel", False),
-    ("health_labels", "recipe:hasHealthLabel", False),
+    ("diets", "recipe:hasDiet", False),
     ("exclude_cautions", "recipe:hasCaution", True),
 ]
 

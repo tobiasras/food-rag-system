@@ -1,3 +1,7 @@
+UI: http://localhost:8080 with `docker compose up`.
+
+While the API is in devmode below, run the UI from `web/` with `npm run dev`. Vite proxies `/ask`, `/search`, and `/graph` to `API_PROXY_TARGET` (default `http://localhost:8000`).
+
 devmode:
 
 ```

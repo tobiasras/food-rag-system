@@ -8,6 +8,7 @@ from tools.search_recipes import SEARCH_RECIPES_TOOL, search_recipes
 
 async def retrieve(q: str) -> list[dict]:
     """Let the model search recipes when the question needs them."""
+
     response = await complete(
         [
             {
@@ -16,7 +17,7 @@ async def retrieve(q: str) -> list[dict]:
                     "Decide how to look up recipes. "
                     "Call search_recipes for a dish name or a loose description. "
                     "Call query_recipes when the question states ingredients, a cuisine, "
-                    "a meal or dish type, a diet or health label, a caution, or a calorie limit. "
+                    "a meal or dish type, a diet, a caution, or a calorie limit. "
                     "Call both when the question needs a dish and a hard constraint. "
                     "If the question needs no recipes, do not call a tool."
                 ),
@@ -48,8 +49,9 @@ async def _run_tool(name: str, arguments: str, question: str) -> dict:
 
     if name == "search_recipes":
         query = payload.get("q") or question
-        arguments_used = {"q": query}
-        result = await search_recipes(query)
+        limit = payload.get("limit") or 5
+        arguments_used = {"q": query, "limit": limit}
+        result = await search_recipes(query, limit)
     elif name == "query_recipes":
         arguments_used = payload
         result = await query_recipes(payload)
