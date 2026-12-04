@@ -133,20 +133,41 @@ function retrievalContext(tools: ToolCall[]): string {
     .join("\n\n")
 }
 
+function Fold({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group">
+      <summary className="flex cursor-pointer list-none items-center gap-2 font-heading text-sm font-medium select-none [&::-webkit-details-marker]:hidden">
+        <span
+          aria-hidden
+          className="inline-block text-muted-foreground transition-transform group-open:rotate-90"
+        >
+          ›
+        </span>
+        {title}
+      </summary>
+      <div className="pt-2">{children}</div>
+    </details>
+  )
+}
+
 function RetrievalResults({ tools }: { tools: ToolCall[] }) {
   const context = retrievalContext(tools)
 
-  return (
-    <section className="flex flex-col gap-2">
-      <h4 className="font-heading text-sm font-medium">Retrieval results</h4>
-      {context ? (
-        <pre className="max-h-[32rem] overflow-auto font-mono text-xs whitespace-pre-wrap text-muted-foreground">
-          {context}
-        </pre>
-      ) : (
+  if (!context) {
+    return (
+      <section className="flex flex-col gap-2">
+        <h4 className="font-heading text-sm font-medium">Retrieval results</h4>
         <p className="text-sm text-muted-foreground">No retrieved context.</p>
-      )}
-    </section>
+      </section>
+    )
+  }
+
+  return (
+    <Fold title="Retrieval results">
+      <pre className="max-h-[32rem] overflow-auto font-mono text-xs whitespace-pre-wrap text-muted-foreground">
+        {context}
+      </pre>
+    </Fold>
   )
 }
 
@@ -193,16 +214,15 @@ function ToolBlock({ tool }: { tool: ToolCall }) {
           )}
         </div>
       ) : null}
-      <div className="flex flex-col gap-1">
-        <h5 className="text-xs font-medium text-muted-foreground">Result</h5>
-        {tool.result ? (
+      {tool.result ? (
+        <Fold title="Result">
           <pre className="max-h-80 overflow-auto font-mono text-xs whitespace-pre-wrap text-muted-foreground">
             {tool.result}
           </pre>
-        ) : (
-          <p className="text-sm text-muted-foreground">No result.</p>
-        )}
-      </div>
+        </Fold>
+      ) : (
+        <p className="text-sm text-muted-foreground">No result.</p>
+      )}
     </section>
   )
 }
@@ -271,7 +291,9 @@ export function DebugTimeline({
         </TimelineNode>
         <TimelineNode title="Result" duration={trace?.total_ms} last>
           {answer ? (
-            <MarkdownView>{answer}</MarkdownView>
+            <Fold title="Answer">
+              <MarkdownView>{answer}</MarkdownView>
+            </Fold>
           ) : (
             <p className="text-sm text-muted-foreground">No result.</p>
           )}

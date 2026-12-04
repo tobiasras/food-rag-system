@@ -12,9 +12,12 @@ def _ms(start: float) -> float:
 
 async def answer(q: str) -> tuple[str, list[dict], dict]:
     started = time.perf_counter()
+
     tools, retrieval = await retrieve(q)
 
     context = "\n\n".join(tool["result"] for tool in tools if tool["result"])
+    
+    
     generation_started = time.perf_counter()
     (text, usage), limits = await asyncio.gather(
         generate(q, context),
@@ -32,4 +35,5 @@ async def answer(q: str) -> tuple[str, list[dict], dict]:
         "max_input_tokens": limits["max_input_tokens"],
         "max_output_tokens": limits["max_output_tokens"],
     }
+
     return text, tools, trace
