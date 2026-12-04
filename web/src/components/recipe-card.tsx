@@ -68,8 +68,7 @@ export function RecipeCard({
     ...recipe.cuisines,
     ...recipe.meal_types,
     ...recipe.dish_types,
-    ...recipe.dietary_labels,
-    ...recipe.health_labels,
+    ...recipe.diets,
   ]
 
   return (

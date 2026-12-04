@@ -7,6 +7,11 @@ const SOFTENING = 0.2
 const CENTER_STRENGTH = 5
 const SPAWN_RADIUS = 0.05
 const OUTWARD_SPEED = 10
+// A short-range push on one side of the ring, so that side stays empty.
+const GAP_X = 0.48
+const GAP_Y = 0.08
+const GAP_REACH = 0.55
+const GAP_STRENGTH = 2.4
 
 // A hidden tab or a stalled frame can deliver a multi-second gap. One Euler
 // step that long adds energy to the center spring, and the orbs stay fast.
@@ -59,19 +64,18 @@ function createProgram(gl: WebGLRenderingContext, vert: string, frag: string) {
 
 function initOrbs(): Orb[] {
   return Array.from({ length: ORB_COUNT }, (_, i) => {
-    const angle = (i / ORB_COUNT) * Math.PI * 2
+    const angle = ((i + (Math.random() - 0.5) * 0.35) / ORB_COUNT) * Math.PI * 2
     const radius = Math.random() * SPAWN_RADIUS
-    const x = Math.cos(angle) * radius
-    const y = Math.sin(angle) * radius
+    const tangent = (Math.random() - 0.5) * OUTWARD_SPEED * 0.35
 
     return {
-      x,
-      y,
+      x: Math.cos(angle) * radius,
+      y: Math.sin(angle) * radius,
       mass: 0.015,
       accelerations_x: 0,
       accelerations_y: 0,
-      velocity_x: Math.cos(angle) * OUTWARD_SPEED,
-      velocity_y: Math.sin(angle) * OUTWARD_SPEED,
+      velocity_x: Math.cos(angle) * OUTWARD_SPEED - Math.sin(angle) * tangent,
+      velocity_y: Math.sin(angle) * OUTWARD_SPEED + Math.cos(angle) * tangent,
       force_x: 0,
       force_y: 0,
     }
@@ -80,8 +84,19 @@ function initOrbs(): Orb[] {
 
 function computeForce(orbs: Orb[], gravity: number, centerStrength: number) {
   for (const orb of orbs) {
-    orb.force_x = -centerStrength * orb.x
-    orb.force_y = -centerStrength * orb.y
+    const dx = orb.x - GAP_X
+    const dy = orb.y - GAP_Y
+    const distance = Math.hypot(dx, dy) || 1
+    let pushX = 0
+    let pushY = 0
+    if (distance < GAP_REACH) {
+      const push = GAP_STRENGTH * (1 - distance / GAP_REACH)
+      pushX = (push * dx) / distance
+      pushY = (push * dy) / distance
+    }
+
+    orb.force_x = -centerStrength * orb.x + pushX
+    orb.force_y = -centerStrength * orb.y + pushY
   }
 
   for (let i = 0; i < orbs.length; i++) {

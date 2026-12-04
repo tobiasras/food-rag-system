@@ -18,8 +18,7 @@ export type Recipe = {
   cuisines: string[]
   meal_types: string[]
   dish_types: string[]
-  dietary_labels: string[]
-  health_labels: string[]
+  diets: string[]
   cautions: string[]
 }
 
@@ -29,8 +28,9 @@ export type SearchHit = {
   score: number | null
 }
 
-type ToolCall = {
+export type ToolCall = {
   name: string
+  arguments?: unknown
   result: string
 }
 

@@ -20,6 +20,7 @@ async def retrieve(q: str) -> list[dict]:
                     "a meal or dish type, a diet, a caution, or a calorie limit. "
                     "Call both when the question needs a dish and a hard constraint. "
                     "If the question needs no recipes, do not call a tool."
+                    "Assume that the user wants a main-course unless specified"
                 ),
             },
             {"role": "user", "content": q},
