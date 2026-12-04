@@ -1,7 +1,7 @@
-from clients.llm import complete
+from clients.llm import complete, token_usage
 
 
-async def generate(q: str, context: str) -> str:
+async def generate(q: str, context: str) -> tuple[str, dict]:
     question = f"Question:\n{q}"
     if context:
         question = f"{question}\n\n{context}"
@@ -23,4 +23,5 @@ async def generate(q: str, context: str) -> str:
             {"role": "user", "content": question},
         ]
     )
-    return response.choices[0].message.content or ""
+    text = response.choices[0].message.content or ""
+    return text, token_usage(response)

@@ -28,16 +28,38 @@ export type SearchHit = {
   score: number | null
 }
 
+export type ToolStep = {
+  name: string
+  duration_ms: number
+}
+
 export type ToolCall = {
   name: string
   arguments?: unknown
   result: string
+  duration_ms?: number
+  query?: string | null
+  steps?: ToolStep[]
+}
+
+export type AskTrace = {
+  total_ms: number
+  tool_selection_ms: number
+  retrieval_ms: number
+  generation_ms: number
+  context_chars: number
+  prompt_tokens?: number | null
+  completion_tokens?: number | null
+  context_length?: number | null
+  max_input_tokens?: number | null
+  max_output_tokens?: number | null
 }
 
 type AskResponse = {
   q: string
   tools: ToolCall[]
   results: string
+  trace?: AskTrace
 }
 
 type SearchResponse = {

@@ -84,7 +84,7 @@ async def main() -> int:
 
     try:
         for case in cases:
-            tools = await retrieve(case["question"])
+            tools, _retrieval = await retrieve(case["question"])
             failures = _score(case, tools)
             results.append(
                 {

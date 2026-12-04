@@ -24,6 +24,58 @@ async def complete(messages: list, tools: list | None = None):
         options["tools"] = tools
         options["tool_choice"] = "auto"
     return await client.chat.completions.create(**options)
+
+
+def _count(value) -> int | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return int(value)
+    return None
+
+
+def token_usage(response) -> dict:
+    usage = getattr(response, "usage", None)
+    return {
+        "prompt_tokens": _count(getattr(usage, "prompt_tokens", None)),
+        "completion_tokens": _count(getattr(usage, "completion_tokens", None)),
+    }
+
+
+_limits: dict | None = None
+
+
+async def context_limits() -> dict:
+    """Max context numbers for the configured chat model. Cached after a successful lookup."""
+    global _limits
+    if _limits is not None:
+        return _limits
+
+    empty = {
+        "context_length": None,
+        "max_input_tokens": None,
+        "max_output_tokens": None,
+    }
+    try:
+        models = await client.models.list()
+    except Exception:
+        return empty
+
+    for model in models.data:
+        if model.id != CHAT_MODEL_NAME:
+            continue
+        dumped = model.model_dump()
+        _limits = {
+            "context_length": _count(dumped.get("context_length")),
+            "max_input_tokens": _count(dumped.get("max_input_tokens")),
+            "max_output_tokens": _count(dumped.get("max_output_tokens")),
+        }
+        return _limits
+
+    _limits = empty
+    return _limits
     
 async def close() -> None:
     await client.close()

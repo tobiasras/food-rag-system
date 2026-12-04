@@ -1,7 +1,12 @@
 import asyncio
+import time
 
 from clients.fusiki import PREFIXES, query, rows
 from repository.GraphRepo import resolveIRI
+
+
+def _ms(start: float) -> float:
+    return round((time.perf_counter() - start) * 1000, 1)
 
 QUERY_RECIPES_TOOL = {
     "type": "function",
@@ -152,16 +157,30 @@ LIMIT 5
 """
 
 
-async def query_recipes(payload: dict) -> str:
+async def query_recipes(payload: dict) -> dict:
     sparql = _recipes_sparql(payload)
     if sparql is None:
-        return ""
+        return {"result": "", "query": None, "steps": []}
+
+    query_started = time.perf_counter()
+    raw = await query(sparql)
+    query_ms = _ms(query_started)
 
     iris: list[str] = []
-    for row in rows(await query(sparql)):
+    for row in rows(raw):
         iri = row.get("recipe")
         if iri and iri not in iris:
             iris.append(iri)
 
+    resolve_started = time.perf_counter()
     recipes = await asyncio.gather(*(resolveIRI(iri) for iri in iris))
-    return "\n\n".join(recipe.to_context() for recipe in recipes if recipe is not None)
+    resolve_ms = _ms(resolve_started)
+    result = "\n\n".join(recipe.to_context() for recipe in recipes if recipe is not None)
+    return {
+        "result": result,
+        "query": sparql,
+        "steps": [
+            {"name": "sparql", "duration_ms": query_ms},
+            {"name": "resolve", "duration_ms": resolve_ms},
+        ],
+    }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { NBodyLoader } from "@/components/creative/nbody-loader"
+import { DebugTimeline } from "@/components/debug-timeline"
 import { Container } from "@/components/layout/container"
 import { Header } from "@/components/layout/header"
 import { MarkdownView } from "@/components/markdown"
@@ -11,6 +12,7 @@ import {
   ask,
   resolveRecipes,
   search,
+  type AskTrace,
   type Recipe,
   type ToolCall,
 } from "@/lib/api"
@@ -21,10 +23,12 @@ type Result =
   | { status: "error"; message: string }
   | {
       status: "ready"
+      question: string
       answer?: string
       recipes: Recipe[]
       scores: Map<string, number>
       tools: ToolCall[]
+      trace: AskTrace | null
       note: string | null
     }
 
@@ -100,37 +104,6 @@ function LoadingStatus() {
   )
 }
 
-function DebugPanel({ tools }: { tools: ToolCall[] }) {
-  if (tools.length === 0) {
-    return <p className="text-sm text-muted-foreground">No tool calls.</p>
-  }
-
-  return (
-    <div className="flex flex-col gap-4">
-      {tools.map((tool, index) => (
-        <section
-          key={`${tool.name}-${index}`}
-          className="flex flex-col gap-3 rounded-xl p-4 ring-1 ring-foreground/10"
-        >
-          <h3 className="font-heading text-sm font-medium">{tool.name}</h3>
-          {tool.arguments != null ? (
-            <pre className="overflow-x-auto font-mono text-xs whitespace-pre-wrap">
-              {JSON.stringify(tool.arguments, null, 2)}
-            </pre>
-          ) : null}
-          {tool.result ? (
-            <pre className="max-h-80 overflow-auto font-mono text-xs whitespace-pre-wrap text-muted-foreground">
-              {tool.result}
-            </pre>
-          ) : (
-            <p className="text-sm text-muted-foreground">No result.</p>
-          )}
-        </section>
-      ))}
-    </div>
-  )
-}
-
 function ResultBody({ result }: { result: Extract<Result, { status: "ready" }> }) {
   if (!result.answer) {
     return null
@@ -170,7 +143,12 @@ function AskResult({ result }: { result: Result }) {
         <ResultBody result={result} />
       </TabsContent>
       <TabsContent value="debug" className="pt-4">
-        <DebugPanel tools={result.tools} />
+        <DebugTimeline
+          question={result.question}
+          answer={result.answer}
+          tools={result.tools}
+          trace={result.trace}
+        />
       </TabsContent>
     </Tabs>
   )
@@ -258,10 +236,12 @@ async function runAsk(query: string): Promise<Result> {
     const response = await ask(query)
     return {
       status: "ready",
+      question: response.q,
       answer: response.results,
       recipes: [],
       scores: new Map(),
       tools: response.tools ?? [],
+      trace: response.trace ?? null,
       note: null,
     }
   } catch {
@@ -322,9 +302,11 @@ export default function App() {
       }
       setSearchResult({
         status: "ready",
+        question: query,
         recipes,
         scores,
         tools: [],
+        trace: null,
         note:
           hits.length === 0
             ? "No recipes found."

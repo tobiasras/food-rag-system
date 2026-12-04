@@ -1,6 +1,12 @@
+import time
+
 from clients.embedder import embed
 from clients.qdrant import COLLECTION, client as vector_search_client
 from repository.GraphRepo import resolveIRI
+
+
+def _ms(start: float) -> float:
+    return round((time.perf_counter() - start) * 1000, 1)
 
 SEARCH_RECIPES_TOOL = {
     "type": "function",
@@ -29,15 +35,20 @@ SEARCH_RECIPES_TOOL = {
 }
 
 
-async def search_recipes(q: str, limit=5) -> str:
+async def search_recipes(q: str, limit=5) -> dict:
+    embed_started = time.perf_counter()
     vector = await embed(q)
+    embed_ms = _ms(embed_started)
 
+    search_started = time.perf_counter()
     found = await vector_search_client.query_points(
         collection_name=COLLECTION,
         query=vector,
         limit=limit,
     )
+    search_ms = _ms(search_started)
 
+    resolve_started = time.perf_counter()
     blocks: list[str] = []
 
     for point in found.points:
@@ -53,4 +64,13 @@ async def search_recipes(q: str, limit=5) -> str:
 
         blocks.append(f"Score: {point.score}\n{recipe.to_context()}")
 
-    return "\n\n".join(blocks)
+    resolve_ms = _ms(resolve_started)
+    return {
+        "result": "\n\n".join(blocks),
+        "query": None,
+        "steps": [
+            {"name": "embed", "duration_ms": embed_ms},
+            {"name": "vector_search", "duration_ms": search_ms},
+            {"name": "resolve", "duration_ms": resolve_ms},
+        ],
+    }

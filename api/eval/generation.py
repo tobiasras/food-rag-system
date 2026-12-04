@@ -45,7 +45,7 @@ async def main() -> int:
     results: list[dict] = []
     try:
         for case in cases:
-            answer = await generate(case["question"], case.get("context") or "")
+            answer, _usage = await generate(case["question"], case.get("context") or "")
             failures = _score(case, answer)
             results.append(
                 {
