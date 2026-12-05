@@ -162,7 +162,7 @@ The command prints the result of every case and exits with a non-zero status if
 any case fails. It also writes JSON reports that can be viewed from the
 **Evals** page in the web app or through `GET /eval/reports`. Because these
 evaluations call the configured language model, they require a valid
-`DTU_CAMPUS_AI_KEY`, and results may vary slightly between runs.
+`DTU_CAMPUS_AI_KEY`, and results may vary slightly between runs. are intended to be un on the full dataset
 
 
 
