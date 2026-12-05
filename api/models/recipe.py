@@ -50,7 +50,7 @@ class Recipe(BaseModel):
         if self.servings is not None:
             lines.append(f"Servings: {_number(self.servings)}")
         if self.total_calories is not None:
-            lines.append(f"Calories: {_number(self.total_calories)}")
+            lines.append(f"Calories: {_number(self.total_calories / self.servings)}")
         if self.total_weight_grams is not None:
             lines.append(f"Weight: {_number(self.total_weight_grams)} g")
         if self.cuisines:

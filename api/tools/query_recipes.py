@@ -175,7 +175,9 @@ async def query_recipes(payload: dict) -> dict:
     resolve_started = time.perf_counter()
     recipes = await asyncio.gather(*(resolveIRI(iri) for iri in iris))
     resolve_ms = _ms(resolve_started)
+    
     result = "\n\n".join(recipe.to_context() for recipe in recipes if recipe is not None)
+
     return {
         "result": result,
         "query": sparql,
