@@ -35,7 +35,7 @@ SEARCH_RECIPES_TOOL = {
 }
 
 
-async def search_recipes(q: str, limit=5) -> dict:
+async def search_recipes(q: str, limit=15) -> dict:
     embed_started = time.perf_counter()
     vector = await embed(q)
     embed_ms = _ms(embed_started)

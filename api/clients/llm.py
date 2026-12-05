@@ -17,9 +17,19 @@ async def chat(prompt: str) -> str:
     return message or ""
 
 
-async def complete(messages: list, tools: list | None = None):
-    """Run one chat completion. Pass tools when the model may call a function."""
+async def complete(messages: list, tools: list | None = None, max_tokens: int | None = None):
+    """Run one chat completion. Pass tools when the model may call a function.
+
+    CampusAI writes up to 32768 tokens when max_tokens is omitted. A reply that
+    asks for more than that waits behind interactive traffic. The chat role is
+    the same model as chat:think with reasoning off, which is the low-latency
+    setting.
+    """
     options: dict = {"model": CHAT_MODEL_NAME, "messages": messages}
+    if CHAT_MODEL_NAME == "chat":
+        options["reasoning_effort"] = "none"
+    if max_tokens is not None:
+        options["max_tokens"] = max_tokens
     if tools:
         options["tools"] = tools
         options["tool_choice"] = "auto"

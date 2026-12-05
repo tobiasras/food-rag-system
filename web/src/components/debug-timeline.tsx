@@ -150,8 +150,28 @@ function Fold({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function RetrievalResults({ tools }: { tools: ToolCall[] }) {
-  const context = retrievalContext(tools)
+function retrievalPasses(tools: ToolCall[], trace: AskTrace | null) {
+  const reported = trace?.passes ?? []
+  if (reported.length === 0) {
+    return [{ pass: 1, selection_ms: trace?.tool_selection_ms, tools }]
+  }
+  return reported.map((item) => ({
+    pass: item.pass,
+    selection_ms: item.selection_ms,
+    condensed: item.condensed,
+    tools: tools.filter((tool) => (tool.pass ?? 1) === item.pass),
+  }))
+}
+
+function RetrievalResults({
+  tools,
+  trace,
+}: {
+  tools: ToolCall[]
+  trace: AskTrace | null
+}) {
+  const condensed = trace?.passes?.find((item) => item.condensed != null)?.condensed
+  const context = condensed ?? retrievalContext(tools)
 
   if (!context) {
     return (
@@ -255,26 +275,42 @@ export function DebugTimeline({
           duration={trace?.retrieval_ms}
           emphasis={retrievalSlower}
         >
-          {trace ? (
-            <p className="text-sm text-muted-foreground">
-              Tool selection {formatDuration(trace.tool_selection_ms)}
-            </p>
-          ) : null}
-          {tools.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No tools.</p>
-          ) : (
-            <div
-              className={cn(
-                "grid grid-cols-1 gap-3",
-                tools.length > 1 && "md:grid-flow-col md:auto-cols-fr",
-              )}
-            >
-              {tools.map((tool, index) => (
-                <ToolBlock key={`${tool.name}-${index}`} tool={tool} />
-              ))}
-            </div>
-          )}
-          <RetrievalResults tools={tools} />
+          <div className="flex flex-col gap-6">
+            {retrievalPasses(tools, trace).map((item) => (
+              <section key={item.pass} className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="font-heading text-sm font-medium">Look {item.pass}</h4>
+                  {item.selection_ms != null ? (
+                    <p className="text-sm text-muted-foreground">
+                      {item.pass > 1 ? "Condense" : "Tool selection"}{" "}
+                      {formatDuration(item.selection_ms)}
+                    </p>
+                  ) : null}
+                </div>
+                {item.condensed != null ? (
+                  <Fold title="Selected">
+                    <pre className="max-h-80 overflow-auto font-mono text-xs whitespace-pre-wrap text-muted-foreground">
+                      {item.condensed}
+                    </pre>
+                  </Fold>
+                ) : item.tools.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No tools.</p>
+                ) : (
+                  <div
+                    className={cn(
+                      "grid grid-cols-1 gap-3",
+                      item.tools.length > 1 && "md:grid-flow-col md:auto-cols-fr",
+                    )}
+                  >
+                    {item.tools.map((tool, index) => (
+                      <ToolBlock key={`${item.pass}-${tool.name}-${index}`} tool={tool} />
+                    ))}
+                  </div>
+                )}
+              </section>
+            ))}
+          </div>
+          <RetrievalResults tools={tools} trace={trace} />
         </TimelineNode>
         <TimelineNode
           title="Generation"

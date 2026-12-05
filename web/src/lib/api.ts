@@ -40,6 +40,13 @@ export type ToolCall = {
   duration_ms?: number
   query?: string | null
   steps?: ToolStep[]
+  pass?: number
+}
+
+export type RetrievalPass = {
+  pass: number
+  selection_ms: number
+  condensed?: string
 }
 
 export type AskTrace = {
@@ -48,6 +55,7 @@ export type AskTrace = {
   retrieval_ms: number
   generation_ms: number
   context_chars: number
+  passes?: RetrievalPass[]
   prompt_tokens?: number | null
   completion_tokens?: number | null
   context_length?: number | null

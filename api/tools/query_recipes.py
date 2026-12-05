@@ -54,6 +54,7 @@ QUERY_RECIPES_TOOL = {
     },
 }
 
+
 LABEL_FILTERS = [
     ("cuisines", "recipe:hasCuisine", False),
     ("meal_types", "recipe:hasMealType", False),
@@ -153,7 +154,7 @@ WHERE {{
 {body}
 }}
 ORDER BY ?name
-LIMIT 5
+LIMIT 15
 """
 
 

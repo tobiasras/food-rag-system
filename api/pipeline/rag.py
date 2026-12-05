@@ -15,7 +15,7 @@ async def answer(q: str) -> tuple[str, list[dict], dict]:
 
     tools, retrieval = await retrieve(q)
 
-    context = "\n\n".join(tool["result"] for tool in tools if tool["result"])
+    context = retrieval["context"]
     
     generation_started = time.perf_counter()
     (text, usage), limits = await asyncio.gather(
@@ -26,6 +26,7 @@ async def answer(q: str) -> tuple[str, list[dict], dict]:
         "total_ms": _ms(started),
         "tool_selection_ms": retrieval["tool_selection_ms"],
         "retrieval_ms": retrieval["duration_ms"],
+        "passes": retrieval["passes"],
         "generation_ms": _ms(generation_started),
         "context_chars": len(context),
         "prompt_tokens": usage["prompt_tokens"],
