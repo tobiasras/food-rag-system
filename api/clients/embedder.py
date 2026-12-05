@@ -14,6 +14,7 @@ vector_size = model.get_sentence_embedding_dimension()
 
 
 def _embed_query(text: str) -> list[float]:
+    """Encode one search query with the BGE query instruction."""
     vector = model.encode(
         text,
         prompt=QUERY_INSTRUCTION,
@@ -24,6 +25,7 @@ def _embed_query(text: str) -> list[float]:
 
 
 def _embed_passages(texts: list[str]) -> list[list[float]]:
+    """Encode and normalize recipe passages in batches."""
     vectors = model.encode(
         texts,
         batch_size=BATCH_SIZE,
@@ -34,10 +36,12 @@ def _embed_passages(texts: list[str]) -> list[list[float]]:
 
 
 async def embed(text: str) -> list[float]:
+    """Embed a query in a worker thread to avoid blocking the event loop."""
     return await asyncio.to_thread(_embed_query, text)
 
 
 async def embed_batch(texts: list[str]) -> list[list[float]]:
+    """Embed multiple passages in a worker thread."""
     if not texts:
         return []
     return await asyncio.to_thread(_embed_passages, texts)

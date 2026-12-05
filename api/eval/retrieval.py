@@ -18,6 +18,7 @@ REPORT_PATH = Path(__file__).resolve().parent / "reports" / "retrieval.json"
 
 
 def _contains(expected, actual) -> bool:
+    """Compare expected and actual tool values using tolerant matching."""
     if isinstance(expected, list):
         if isinstance(actual, str):
             actual = [actual]
@@ -41,6 +42,7 @@ def _contains(expected, actual) -> bool:
 
 
 def _score(case: dict, tools: list[dict]) -> list[str]:
+    """Return tool, argument, and result failures for one retrieval case."""
     failures: list[str] = []
     actual = {tool.get("name") for tool in tools}
     expected = set(case.get("tools") or [])
@@ -70,6 +72,7 @@ def _score(case: dict, tools: list[dict]) -> list[str]:
 
 
 def _write_report(results: list[dict]) -> None:
+    """Write aggregate retrieval results to the report file."""
     passed = sum(1 for result in results if result["passed"])
     report = {"passed": passed, "failed": len(results) - passed, "cases": results}
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -79,6 +82,7 @@ def _write_report(results: list[dict]) -> None:
 
 
 async def main() -> int:
+    """Run every retrieval case and return a process exit code."""
     cases = json.loads(CASES_PATH.read_text())
     results: list[dict] = []
 

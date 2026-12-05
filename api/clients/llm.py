@@ -9,6 +9,7 @@ client = AsyncOpenAI(
 )
 
 async def chat(prompt: str) -> str:
+    """Send a plain user prompt and return the assistant text."""
     response = await client.chat.completions.create(
         model=CHAT_MODEL_NAME,
         messages=[{"role": "user", "content": prompt}],
@@ -37,6 +38,7 @@ async def complete(messages: list, tools: list | None = None, max_tokens: int | 
 
 
 def _count(value) -> int | None:
+    """Convert a numeric API metadata value to an integer token count."""
     if isinstance(value, bool) or value is None:
         return None
     if isinstance(value, int):
@@ -47,6 +49,7 @@ def _count(value) -> int | None:
 
 
 def token_usage(response) -> dict:
+    """Extract prompt and completion token counts from a model response."""
     usage = getattr(response, "usage", None)
     return {
         "prompt_tokens": _count(getattr(usage, "prompt_tokens", None)),
@@ -88,4 +91,5 @@ async def context_limits() -> dict:
     return _limits
     
 async def close() -> None:
+    """Close the shared asynchronous LLM client."""
     await client.close()

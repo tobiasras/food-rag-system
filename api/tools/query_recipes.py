@@ -6,6 +6,7 @@ from repository.GraphRepo import resolveIRI
 
 
 def _ms(start: float) -> float:
+    """Return elapsed milliseconds since a performance-counter timestamp."""
     return round((time.perf_counter() - start) * 1000, 1)
 
 QUERY_RECIPES_TOOL = {
@@ -65,6 +66,7 @@ LABEL_FILTERS = [
 
 
 def _number_literal(value: float) -> str:
+    """Format a number as a compact SPARQL numeric literal."""
     if value.is_integer():
         return str(int(value))
     return repr(value)
@@ -80,6 +82,7 @@ def _match_bind(variable: str, needle: str, name: str) -> str:
 
 
 def _score_text(value: str | None) -> str:
+    """Format a SPARQL score for inclusion in retrieved context."""
     if not value:
         return "0"
     try:
@@ -92,6 +95,7 @@ def _score_text(value: str | None) -> str:
 
 
 def _literal(value: str) -> str:
+    """Escape text as a safe quoted SPARQL string literal."""
     escaped = (
         value.replace("\\", "\\\\")
         .replace('"', '\\"')
@@ -102,6 +106,7 @@ def _literal(value: str) -> str:
 
 
 def _strings(payload: dict, name: str) -> list[str]:
+    """Read one payload field as a cleaned list of non-empty strings."""
     value = payload.get(name)
     if isinstance(value, str):
         value = [value]
@@ -111,6 +116,7 @@ def _strings(payload: dict, name: str) -> list[str]:
 
 
 def _recipes_sparql(payload: dict) -> str | None:
+    """Build a ranked recipe query from structured filters."""
     clauses = [
         "  ?recipe a recipe:Recipe .",
         "  ?recipe schema:name ?name .",
@@ -200,6 +206,7 @@ LIMIT 15
 
 
 async def query_recipes(payload: dict) -> dict:
+    """Query Fuseki for constrained recipes and resolve each result in full."""
     sparql = _recipes_sparql(payload)
     if sparql is None:
         return {"result": "", "query": None, "steps": []}

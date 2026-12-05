@@ -2,7 +2,7 @@ from clients.llm import complete, token_usage
 
 
 async def generate(q: str, context: str) -> tuple[str, dict]:
-
+    """Generate a grounded answer and return it with token usage."""
     question = f"Question:\n{q}"
     if context:
         question = f"{question}\n\n{context}"

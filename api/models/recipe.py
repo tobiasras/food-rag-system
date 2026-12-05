@@ -2,6 +2,7 @@ from pydantic import BaseModel
 
 
 def _number(value: float) -> str:
+    """Format a float without a decimal suffix when it is integral."""
     if value.is_integer():
         return str(int(value))
     return str(value)
@@ -15,6 +16,7 @@ class Ingredient(BaseModel):
     weight_grams: float | None = None
 
     def to_context(self) -> str:
+        """Render this ingredient as compact text for an LLM prompt."""
         if self.text:
             return self.text
         parts: list[str] = []
@@ -44,6 +46,7 @@ class Recipe(BaseModel):
     cautions: list[str] = []
 
     def to_context(self) -> str:
+        """Render all available recipe fields as retrieval context."""
         lines = [f"Name: {self.name}", f"IRI: {self.iri}"]
         if self.url:
             lines.append(f"Url: {self.url}")

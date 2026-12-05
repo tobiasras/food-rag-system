@@ -10,6 +10,7 @@ router = APIRouter(prefix="/health", tags=["health"])
 
 
 async def _check_http(client: httpx.AsyncClient, url: str) -> dict[str, object]:
+    """Call a dependency health URL and normalize success or failure."""
     try:
         response = await client.get(url)
         response.raise_for_status()
@@ -20,6 +21,7 @@ async def _check_http(client: httpx.AsyncClient, url: str) -> dict[str, object]:
 
 @router.get("")
 async def health() -> JSONResponse:
+    """Report whether Qdrant and Fuseki are both reachable."""
     async with httpx.AsyncClient(timeout=3.0) as client:
         qdrant, fuseki = await asyncio.gather(
             _check_http(client, f"{QDRANT_URL}/readyz"),

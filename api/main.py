@@ -17,6 +17,7 @@ from fastapi import FastAPI
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    """Keep shared clients alive and close them when the API shuts down."""
     yield
     await qdrant_client.close()
     await close_fuseki()
@@ -26,6 +27,7 @@ app = FastAPI(title="Recipe RAG", version="0.1.0", lifespan=lifespan)
 
 @app.get("/")
 def root() -> dict[str, str]:
+    """Return basic service status and the configured model names."""
     return {
         "service": "recipe-rag", 
         "status": "ok", 
@@ -36,6 +38,7 @@ def root() -> dict[str, str]:
 
 @app.get("/test")
 async def test(text):
+    """Embed text and return its vector for embedder diagnostics."""
     vector = await embed(text)    
     return {"text": text, "size": len(vector), "vector": vector}
 

@@ -6,6 +6,7 @@ from clients.fusiki import PREFIXES, query, rows
 _INVALID_IRI_CHARS = set('<>"{}|^`\\ \n\r\t')
 
 def _iri_ref(iri: str) -> str:
+    """Validate an absolute HTTP IRI and format it for SPARQL."""
     if not iri.startswith(("http://", "https://")) or any(
         char in _INVALID_IRI_CHARS for char in iri
     ):
@@ -14,12 +15,14 @@ def _iri_ref(iri: str) -> str:
 
 
 def _number(value: str | None) -> float | None:
+    """Convert an optional SPARQL numeric value to a float."""
     if value is None:
         return None
     return float(value)
 
 
 def _first(bindings: list[dict[str, str]], name: str) -> str | None:
+    """Return the first available value for a binding name."""
     for binding in bindings:
         if name in binding:
             return binding[name]
@@ -27,6 +30,7 @@ def _first(bindings: list[dict[str, str]], name: str) -> str | None:
 
 
 def _labels(bindings: list[dict[str, str]], kind: str) -> list[str]:
+    """Collect unique labels of one classification kind in result order."""
     seen: list[str] = []
     for binding in bindings:
         if binding.get("kind") != kind:
@@ -38,6 +42,7 @@ def _labels(bindings: list[dict[str, str]], kind: str) -> list[str]:
 
 
 def _ingredients(bindings: list[dict[str, str]]) -> list[Ingredient]:
+    """Convert SPARQL bindings into unique ingredient models."""
     ingredients: list[Ingredient] = []
     seen: set[tuple] = set()
     for binding in bindings:
@@ -66,6 +71,7 @@ def _ingredients(bindings: list[dict[str, str]]) -> list[Ingredient]:
 
 
 def _recipe_query(iri_ref: str) -> str:
+    """Build the SPARQL query for a recipe's scalar metadata."""
     return f"""{PREFIXES}
         SELECT ?name ?url ?source ?servings ?calories ?weight
         WHERE {{
@@ -80,6 +86,7 @@ def _recipe_query(iri_ref: str) -> str:
 
 
 def _ingredient_query(iri_ref: str) -> str:
+    """Build the SPARQL query for a recipe's ingredient usages."""
     return f"""{PREFIXES}
         SELECT ?food ?text ?quantity ?unit ?weight
         WHERE {{
@@ -95,6 +102,7 @@ def _ingredient_query(iri_ref: str) -> str:
 
 
 def _label_query(iri_ref: str) -> str:
+    """Build the SPARQL query for a recipe's classification labels."""
     return f"""{PREFIXES}
 SELECT ?kind ?label
 WHERE {{
@@ -120,6 +128,7 @@ WHERE {{
 
 
 async def resolveIRI(iri: str) -> Recipe | None:
+    """Resolve a recipe IRI into a complete model using parallel queries."""
     iri_ref = _iri_ref(iri)
 
     recipe_result, ingredient_result, label_result = await asyncio.gather(

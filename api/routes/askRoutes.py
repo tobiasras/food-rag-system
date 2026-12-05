@@ -11,7 +11,7 @@ router = APIRouter(prefix="/ask", tags=["ask"])
 async def ask(
     q: str = Query(min_length=1),
 ) -> dict:
-
+    """Answer a question with retrieved recipes and return debug metadata."""
     result, tools, trace = await answer(q)
 
     return {

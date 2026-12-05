@@ -15,6 +15,7 @@ REPORT_PATH = Path(__file__).resolve().parent / "reports" / "generation.json"
 
 
 def _score(case: dict, answer: str) -> list[str]:
+    """Return unmet phrase expectations for one generated answer."""
     failures: list[str] = []
     text = answer.casefold()
     if not answer.strip():
@@ -32,6 +33,7 @@ def _score(case: dict, answer: str) -> list[str]:
 
 
 def _write_report(results: list[dict]) -> None:
+    """Write aggregate generation results to the report file."""
     passed = sum(1 for result in results if result["passed"])
     report = {"passed": passed, "failed": len(results) - passed, "cases": results}
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -41,6 +43,7 @@ def _write_report(results: list[dict]) -> None:
 
 
 async def main() -> int:
+    """Run every generation case and return a process exit code."""
     cases = json.loads(CASES_PATH.read_text())
     results: list[dict] = []
     try:

@@ -21,7 +21,7 @@ graph and vector sample in `data/sample/`.
 | Service  | Role                                                                    | Default URL           |
 | -------- | ----------------------------------------------------------------------- | --------------------- |
 | `web`    | React UI. In Compose, nginx serves the build.                           | http://localhost:8080 |
-| `api`    | Ask, search, graph lookup, health, and eval reports.                    | http://localhost:8000 |
+| `api`    | Python FastAPI: Ask, search, graph lookup, health, and eval reports.    | http://localhost:8000 |
 | `qdrant` | Vector index. Each point payload stores `recipe_iri` and `recipe_name`. | http://localhost:6333 |
 | `fuseki` | SPARQL store. The recipe graph is `https://example.org/graph/recipes`.  | http://localhost:3030 |
 
@@ -69,8 +69,10 @@ The response trace records tool-selection time, retrieval time, the condense pas
 There are two ways to run the app:
 
 1. **[Sample version (recommended)](docs/sample_app.md)** — loads 250 prepared
+
    recipes using Docker only. No Python installation or dataset download is
-   required.
+    required.
 2. **[Full dataset](docs/full_app.md)** — builds the graph and embeddings for
+
    all 39,447 recipes. This requires Python, the source dataset, more disk
-   space, and significantly more setup time.
+    space, and significantly more setup time.

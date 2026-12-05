@@ -8,6 +8,7 @@ router = APIRouter(prefix="/graph", tags=["graph"])
 
 @router.get("/resolve")
 async def resolve_iri(iri: str = Query(min_length=1)) -> Recipe:
+    """Resolve a recipe IRI or return an appropriate HTTP error."""
     try:
         recipe = await resolveIRI(iri)
     except ValueError:

@@ -6,6 +6,7 @@ from repository.GraphRepo import resolveIRI
 
 
 def _ms(start: float) -> float:
+    """Return elapsed milliseconds since a performance-counter timestamp."""
     return round((time.perf_counter() - start) * 1000, 1)
 
 SEARCH_RECIPES_TOOL = {
@@ -36,6 +37,7 @@ SEARCH_RECIPES_TOOL = {
 
 
 async def search_recipes(q: str, limit=15) -> dict:
+    """Find semantically similar recipes and resolve their graph details."""
     embed_started = time.perf_counter()
     vector = await embed(q)
     embed_ms = _ms(embed_started)

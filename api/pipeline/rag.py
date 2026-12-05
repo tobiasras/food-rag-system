@@ -7,10 +7,12 @@ from pipeline.retrival import retrieve
 
 
 def _ms(start: float) -> float:
+    """Return elapsed milliseconds since a performance-counter timestamp."""
     return round((time.perf_counter() - start) * 1000, 1)
 
 
 async def answer(q: str) -> tuple[str, list[dict], dict]:
+    """Retrieve recipe context, generate an answer, and return a timing trace."""
     started = time.perf_counter()
 
     tools, retrieval = await retrieve(q)

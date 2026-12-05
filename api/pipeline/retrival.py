@@ -7,11 +7,13 @@ from tools.query_recipes import QUERY_RECIPES_TOOL, query_recipes
 from tools.search_recipes import SEARCH_RECIPES_TOOL, search_recipes
 
 def _ms(start: float) -> float:
+    """Return elapsed milliseconds since a performance-counter timestamp."""
     return round((time.perf_counter() - start) * 1000, 1)
 
 _TOOLS = [SEARCH_RECIPES_TOOL, QUERY_RECIPES_TOOL]
 
 async def retrieve(q: str) -> tuple[list[dict], dict]:
+    """Select retrieval tools, execute them, and condense useful context."""
     started = time.perf_counter()
 
     messages: list = [
@@ -84,10 +86,12 @@ _CONDENSE = (
 )
 
 def _not_enough(text: str) -> bool:
+    """Check whether the model returned the retrieval failure sentinel."""
     return text.strip().casefold().rstrip(".") == _NOT_ENOUGH
 
 
 async def _condense(question: str, retrieved: str) -> str | None:
+    """Select the best retrieved records without introducing new facts."""
     response = await complete(
         [
             {"role": "system", "content": _CONDENSE},
@@ -104,6 +108,7 @@ async def _condense(question: str, retrieved: str) -> str | None:
 
 
 def _tool_record(name: str, arguments, output: dict, started: float) -> dict:
+    """Normalize a tool result and attach its arguments and timing data."""
     return {
         "name": name,
         "arguments": arguments,
@@ -115,6 +120,7 @@ def _tool_record(name: str, arguments, output: dict, started: float) -> dict:
 
 
 async def _run_tool(name: str, arguments: str, question: str) -> dict:
+    """Validate a model tool call and dispatch it to the matching retriever."""
     started = time.perf_counter()
     empty = {"result": "", "query": None, "steps": []}
 

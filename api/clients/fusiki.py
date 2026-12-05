@@ -46,6 +46,7 @@ def rows(result: dict) -> list[dict[str, str]]:
 
 
 async def update(sparql: str) -> None:
+    """Execute a SPARQL update and raise when Fuseki rejects it."""
     response = await client.post(
         "/update",
         content=sparql,
@@ -55,4 +56,5 @@ async def update(sparql: str) -> None:
 
 
 async def close() -> None:
+    """Close the shared asynchronous Fuseki client."""
     await client.aclose()

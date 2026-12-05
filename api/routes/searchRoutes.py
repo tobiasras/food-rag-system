@@ -10,7 +10,7 @@ async def search(
     q: str = Query(min_length=1),
     limit: int = Query(10, ge=1, le=50),
 ) -> dict:
-
+    """Return the nearest recipe vectors for a validated search query."""
     vector = await embed(q)
     
     found = await client.query_points(

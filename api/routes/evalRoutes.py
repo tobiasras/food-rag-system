@@ -10,6 +10,7 @@ REPORTS = EVAL / "reports"
 
 
 def _cases(name: str) -> dict[str, dict]:
+    """Load an evaluation case file and index cases by ID."""
     path = EVAL / name
     if not path.is_file():
         return {}
@@ -18,6 +19,7 @@ def _cases(name: str) -> dict[str, dict]:
 
 
 def _report(report_name: str, cases_name: str) -> dict | None:
+    """Load one report and restore case definitions omitted from its results."""
     path = REPORTS / report_name
     if not path.is_file():
         return None
@@ -31,6 +33,7 @@ def _report(report_name: str, cases_name: str) -> dict | None:
 
 @router.get("/reports")
 def reports() -> dict:
+    """Return the latest retrieval and generation evaluation reports."""
     return {
         "retrieval": _report("retrieval.json", "retrieval_cases.json"),
         "generation": _report("generation.json", "generation_cases.json"),
