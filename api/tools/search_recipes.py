@@ -1,13 +1,23 @@
+import asyncio
 import time
 
 from clients.embedder import embed
 from clients.qdrant import COLLECTION, client as vector_search_client
 from repository.GraphRepo import resolveIRI
 
+MAX_CONCURRENT_RESOLVES = 5
+
 
 def _ms(start: float) -> float:
     """Return elapsed milliseconds since a performance-counter timestamp."""
     return round((time.perf_counter() - start) * 1000, 1)
+
+
+async def _resolve_limited(iri: str, semaphore: asyncio.Semaphore):
+    """Resolve one recipe without exceeding the Fuseki concurrency limit."""
+    async with semaphore:
+        return await resolveIRI(iri)
+
 
 SEARCH_RECIPES_TOOL = {
     "type": "function",
@@ -52,15 +62,22 @@ async def search_recipes(q: str, limit=15) -> dict:
 
     resolve_started = time.perf_counter()
     blocks: list[str] = []
+    points = [
+        point
+        for point in found.points
+        if isinstance((point.payload or {}).get("recipe_iri"), str)
+    ]
 
-    for point in found.points:
-        iri = (point.payload or {}).get("recipe_iri")
+    semaphore = asyncio.Semaphore(MAX_CONCURRENT_RESOLVES)
+    
+    recipes = await asyncio.gather(
+        *(
+            _resolve_limited((point.payload or {})["recipe_iri"], semaphore)
+            for point in points
+        )
+    )
 
-        if not iri:
-            continue
-
-        recipe = await resolveIRI(iri)
-
+    for point, recipe in zip(points, recipes):
         if recipe is None:
             continue
 
