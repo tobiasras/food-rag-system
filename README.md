@@ -71,8 +71,31 @@ There are two ways to run the app:
 1. **[Sample version (recommended)](docs/sample_app.md)** — loads 250 prepared
 
    recipes using Docker only. No Python installation or dataset download is
-    required.
+     required.
 2. **[Full dataset](docs/full_app.md)** — builds the graph and embeddings for
 
    all 39,447 recipes. This requires Python, the source dataset, more disk
-    space, and significantly more setup time.
+     space, and significantly more setup time.
+
+## Evaluation tests
+
+The project includes retrieval and generation evaluations in `api/eval/`.
+After loading the recipe data and starting the app, run both evaluation suites
+inside the API container:
+
+```sh
+docker compose exec api sh eval/run.sh
+```
+
+
+
+The retrieval evaluation checks whether the model selects the expected tools,
+produces the expected arguments, and retrieves the expected recipes. The
+generation evaluation checks the generated answers for required and forbidden
+phrases.
+
+The command prints the result of every case and exits with a non-zero status if
+any case fails. It also writes JSON reports that can be viewed from the
+**Evals** page in the web app or through `GET /eval/reports`. Because these
+evaluations call the configured language model, they require a valid
+`DTU_CAMPUS_AI_KEY`, and results may vary slightly between runs.
