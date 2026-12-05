@@ -90,6 +90,60 @@ export function irisFromTools(tools: ToolCall[]): string[] {
   return iris
 }
 
+export type EvalTool = {
+  name: string
+  arguments?: unknown
+  result: string
+}
+
+export type RetrievalCaseSpec = {
+  id: string
+  question: string
+  tools?: string[]
+  arguments?: Record<string, unknown>
+  names?: string[]
+  expect_recipes?: boolean
+}
+
+export type GenerationCaseSpec = {
+  id: string
+  question: string
+  context?: string
+  must_mention?: string[]
+  must_not_mention?: string[]
+}
+
+export type RetrievalCase = {
+  id: string
+  passed: boolean
+  failures: string[]
+  tools: EvalTool[]
+  case?: RetrievalCaseSpec | null
+}
+
+export type GenerationCase = {
+  id: string
+  passed: boolean
+  failures: string[]
+  answer: string
+  case?: GenerationCaseSpec | null
+}
+
+export type EvalReport<T> = {
+  passed: number
+  failed: number
+  cases: T[]
+}
+
+export type EvalReports = {
+  retrieval: EvalReport<RetrievalCase> | null
+  generation: EvalReport<GenerationCase> | null
+}
+
+export function evalReports(): Promise<EvalReports> {
+  return getJson("/eval/reports")
+}
+
 export function ask(q: string): Promise<AskResponse> {
   return getJson(`/ask?q=${encodeURIComponent(q)}`)
 }

@@ -7,6 +7,7 @@ from routes.searchRoutes import router as searchRoutes
 from routes.usersRoutes import router as usersRoutes
 from routes.askRoutes import router as askRoutes
 from routes.graphRoutes import router as graphRoutes
+from routes.evalRoutes import router as evalRoutes
 
 from clients.llm import close as close_llm
 from clients.embedder import embed
@@ -49,3 +50,4 @@ app.include_router(searchRoutes)
 app.include_router(usersRoutes)
 app.include_router(askRoutes)
 app.include_router(graphRoutes)
+app.include_router(evalRoutes)

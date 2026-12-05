@@ -17,7 +17,6 @@ async def answer(q: str) -> tuple[str, list[dict], dict]:
 
     context = "\n\n".join(tool["result"] for tool in tools if tool["result"])
     
-    
     generation_started = time.perf_counter()
     (text, usage), limits = await asyncio.gather(
         generate(q, context),

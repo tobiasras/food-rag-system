@@ -52,6 +52,7 @@ async def main() -> int:
                     "id": case["id"],
                     "passed": not failures,
                     "failures": failures,
+                    "case": case,
                     "answer": answer,
                 }
             )

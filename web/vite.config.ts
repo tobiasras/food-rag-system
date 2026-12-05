@@ -17,6 +17,7 @@ export default defineConfig({
       '/ask': apiTarget,
       '/search': apiTarget,
       '/graph': apiTarget,
+      '/eval': apiTarget,
     },
   },
 })

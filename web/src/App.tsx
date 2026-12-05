@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { NBodyLoader } from "@/components/creative/nbody-loader"
 import { DebugTimeline } from "@/components/debug-timeline"
+import { EvalReportsView } from "@/components/eval-reports"
 import { Container } from "@/components/layout/container"
 import { Header } from "@/components/layout/header"
 import { MarkdownView } from "@/components/markdown"
@@ -250,7 +251,7 @@ async function runAsk(query: string): Promise<Result> {
 }
 
 export default function App() {
-  const [view, setView] = useState<"ask" | "search">("ask")
+  const [view, setView] = useState<"ask" | "search" | "evals">("ask")
   const [askQuery, setAskQuery] = useState("")
   const [askResult, setAskResult] = useState<Result>({ status: "idle" })
   const [searchQuery, setSearchQuery] = useState("")
@@ -325,13 +326,22 @@ export default function App() {
   return (
     <>
       <Header onHome={() => setView("ask")}>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            void submitSearch()
-          }}
-          className="flex w-full max-w-sm gap-2"
-        >
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-4">
+          <Button
+            type="button"
+            variant={view === "evals" ? "default" : "outline"}
+            size="sm"
+            onClick={() => setView("evals")}
+          >
+            Evals
+          </Button>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault()
+              void submitSearch()
+            }}
+            className="flex w-full max-w-sm gap-2"
+          >
           <Input
             name="search"
             value={searchQuery}
@@ -346,14 +356,17 @@ export default function App() {
             }
           >
             {searchResult.status === "loading" ? "Working…" : "Search"}
-          </Button>
-        </form>
+            </Button>
+          </form>
+        </div>
       </Header>
       <div className="mt-[var(--header-height)] flex min-h-[calc(100svh-var(--header-height))] bg-white">
 
         <main className="min-w-0 flex-1">
           <Container className="flex flex-col gap-8 py-8 md:py-12">
-            {view === "ask" ? (
+            {view === "evals" ? (
+              <EvalReportsView />
+            ) : view === "ask" ? (
               <>
                 <div className="flex flex-col gap-3">
                   <h1 className="font-heading text-4xl font-semibold tracking-tight text-foreground md:text-5xl">

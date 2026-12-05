@@ -91,6 +91,7 @@ async def main() -> int:
                     "id": case["id"],
                     "passed": not failures,
                     "failures": failures,
+                    "case": case,
                     "tools": [
                         {
                             "name": tool.get("name"),
