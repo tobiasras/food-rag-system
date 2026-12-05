@@ -1,0 +1,380 @@
+{
+  "passed": 53,
+  "failed": 7,
+  "cases": [
+    {
+      "id": "vegan-recipe-only",
+      "passed": true,
+      "failures": [],
+      "answer": "Tomato Basil Pasta\nIRI: https://example.org/recipe/recipe/bbb\nIngredients:\n- 200 g pasta\n- 2 tomatoes\n- 1 handful basil"
+    },
+    {
+      "id": "direct-reply",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the Chicken Salsa Tacos recipe:\n\n**Chicken Salsa Tacos**\n**Servings:** 8\n**Source:** https://example.org/recipe/recipe/ccc\n\n**Ingredients:**\n- 6 chicken breasts\n- 1 jar salsa\n- 1 packet taco seasoning\n\n**Instructions:**\nSince the provided recipe details do not include specific steps, you can prepare these tacos by seasoning and cooking the chicken breasts using the taco seasoning, then serving them on tortillas with the salsa. For detailed cooking instructions, please visit the recipe link above."
+    },
+    {
+      "id": "what-is-a-roux",
+      "passed": true,
+      "failures": [],
+      "answer": "A roux is a fundamental cooking technique and base for sauces, soups, and stews, typically made by cooking equal parts fat (usually butter) and flour together. The heat cooks the raw flavor out of the flour and changes the starch structure, allowing it to thicken liquids when mixed with stock or milk. The cooking time determines the color and flavor intensity: a white roux (cooked briefly) is neutral, a blond roux has a nutty note, and a brown or dark roux is toasted and savory. It is widely used in French and Cajun/Creole cuisines, such as in bechamel sauce, gravy, and gumbo."
+    },
+    {
+      "id": "gluten-free-only",
+      "passed": true,
+      "failures": [],
+      "answer": "The gluten-free recipe is Almond Crusted Cod.\n\n**Almond Crusted Cod**\nDiet: Gluten-Free\nIngredients:\n- 2 cod fillets\n- 50 g almond flour"
+    },
+    {
+      "id": "italian-cuisine",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the Italian recipe:\n\n**Name:** Margherita Pizza\n**Cuisine:** italian\n**Ingredients:**\n- 1 pizza dough\n- 2 tomatoes\n- 100 g mozzarella"
+    },
+    {
+      "id": "with-salmon",
+      "passed": true,
+      "failures": [],
+      "answer": "Honey Glazed Salmon"
+    },
+    {
+      "id": "no-nuts",
+      "passed": true,
+      "failures": [],
+      "answer": "Apple Crumble"
+    },
+    {
+      "id": "under-300-calories",
+      "passed": true,
+      "failures": [],
+      "answer": "The Cucumber Salad is under 300 calories, with only 120 calories per serving."
+    },
+    {
+      "id": "soup-dish",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the Tomato Soup recipe:\n\n**Tomato Soup**\n*   4 tomatoes\n*   1 cup stock"
+    },
+    {
+      "id": "vegetarian-only",
+      "passed": true,
+      "failures": [],
+      "answer": "The vegetarian recipe is Chickpea Curry."
+    },
+    {
+      "id": "low-carb-only",
+      "passed": true,
+      "failures": [],
+      "answer": "Zucchini Noodles\n\nIngredients:\n- 2 zucchini\n- 1 tablespoon olive oil"
+    },
+    {
+      "id": "mexican-cuisine",
+      "passed": true,
+      "failures": [],
+      "answer": "The Mexican recipe is **Chicken Enchiladas**."
+    },
+    {
+      "id": "with-tofu",
+      "passed": true,
+      "failures": [],
+      "answer": "Mapo Tofu"
+    },
+    {
+      "id": "dairy-free-only",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the dairy-free recipe for Coconut Rice Pudding:\n\n**Coconut Rice Pudding**\n*   100 g rice\n*   200 ml coconut milk"
+    },
+    {
+      "id": "breakfast-meal",
+      "passed": true,
+      "failures": [],
+      "answer": "Overnight Oats"
+    },
+    {
+      "id": "no-onion",
+      "passed": true,
+      "failures": [],
+      "answer": "Lemon Garlic Shrimp"
+    },
+    {
+      "id": "under-500-calories",
+      "passed": true,
+      "failures": [],
+      "answer": "The recipe that is under 500 calories is Miso Soup, with 180 calories."
+    },
+    {
+      "id": "dessert-dish",
+      "passed": true,
+      "failures": [],
+      "answer": "Chocolate Mousse"
+    },
+    {
+      "id": "high-protein-only",
+      "passed": true,
+      "failures": [],
+      "answer": "The high-protein recipe is **Turkey Meatballs**.\n\n**Turkey Meatballs**\n*   **Diet:** High-Protein\n*   **Ingredients:**\n    *   400 g turkey\n    *   1 egg"
+    },
+    {
+      "id": "indian-cuisine",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the Indian recipe for Chicken Tikka:\n\n**Chicken Tikka**\n\n**Ingredients:**\n- 2 chicken breasts\n- 1 tablespoon yogurt"
+    },
+    {
+      "id": "with-basil",
+      "passed": true,
+      "failures": [],
+      "answer": "The Caprese Salad recipe uses basil.\n\nRecipe: Caprese Salad\n- 2 tomatoes\n- 100 g mozzarella\n- 1 handful basil"
+    },
+    {
+      "id": "paleo-only",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the paleo recipe for Grilled Chicken:\n\n**Grilled Chicken**\n\n**Ingredients:**\n- 2 chicken breasts\n- 1 tablespoon olive oil"
+    },
+    {
+      "id": "no-shellfish",
+      "passed": true,
+      "failures": [],
+      "answer": "Vegetable Stir Fry"
+    },
+    {
+      "id": "vegan-dessert",
+      "passed": true,
+      "failures": [],
+      "answer": "The vegan dessert is Berry Sorbet, which requires 200 g of berries and 50 g of sugar."
+    },
+    {
+      "id": "japanese-breakfast",
+      "passed": true,
+      "failures": [],
+      "answer": "Tamagoyaki is the Japanese breakfast recipe.\n\n**Tamagoyaki**\n*   **Cuisine:** Japanese\n*   **Meal Type:** Breakfast\n*   **Ingredients:**\n    *   3 eggs\n    *   1 teaspoon soy sauce"
+    },
+    {
+      "id": "peanut-free-snack",
+      "passed": true,
+      "failures": [],
+      "answer": "The peanut-free snack is **Apple Slices**.\n\n**Recipe: Apple Slices**\n*   **Diet:** Peanut-Free\n*   **Meal type:** Snack\n*   **Ingredients:**\n    *   1 apple"
+    },
+    {
+      "id": "chili-servings",
+      "passed": false,
+      "failures": [
+        "missing Chili Pot"
+      ],
+      "answer": "The chili makes 6 servings."
+    },
+    {
+      "id": "pesto-ingredients",
+      "passed": false,
+      "failures": [
+        "missing Basil Pesto"
+      ],
+      "answer": "The pesto includes:\n- 1 handful basil\n- 30 g pine nuts\n- 1 garlic clove"
+    },
+    {
+      "id": "smoothie-calories",
+      "passed": false,
+      "failures": [
+        "missing Green Smoothie"
+      ],
+      "answer": "The smoothie contains 220 calories."
+    },
+    {
+      "id": "give-miso-ramen",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the recipe for Miso Ramen:\n\n**Miso Ramen**\n*   100 g ramen noodles\n*   2 tablespoons miso\n*   1 egg"
+    },
+    {
+      "id": "give-shakshuka",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the Shakshuka recipe you requested:\n\n**Name:** Shakshuka\n**Servings:** 3\n\n**Ingredients:**\n- 4 eggs\n- 3 tomatoes\n- 1 pepper\n\n**Instructions:**\nWhile specific step-by-step instructions were not provided in the data, a standard method for Shakshuka involves:\n1. Chop the tomatoes and pepper.\n2. Saut\u00e9 the pepper in a pan with oil until softened.\n3. Add the tomatoes and cook down into a sauce.\n4. Make wells in the sauce and crack the eggs into them.\n5. Cover and cook until the eggs reach your desired doneness.\n\nNote: No external recipe URL was included in the provided source data."
+    },
+    {
+      "id": "pancake-servings",
+      "passed": false,
+      "failures": [
+        "missing Buttermilk Pancakes"
+      ],
+      "answer": "This recipe makes 4 servings of pancakes."
+    },
+    {
+      "id": "guacamole-ingredient",
+      "passed": false,
+      "failures": [
+        "missing Classic Guacamole"
+      ],
+      "answer": "Avocado"
+    },
+    {
+      "id": "pad-thai-cuisine",
+      "passed": true,
+      "failures": [],
+      "answer": "Pad Thai is a Thai cuisine."
+    },
+    {
+      "id": "quinoa-diet",
+      "passed": true,
+      "failures": [],
+      "answer": "The Quinoa Bowl is a vegan diet."
+    },
+    {
+      "id": "give-mushroom-risotto",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the recipe for Mushroom Risotto:\n\n- 200 g rice\n- 150 g mushrooms\n- 500 ml stock"
+    },
+    {
+      "id": "banana-bread-source",
+      "passed": true,
+      "failures": [],
+      "answer": "The banana bread comes from Food52."
+    },
+    {
+      "id": "yogurt-ingredient",
+      "passed": true,
+      "failures": [],
+      "answer": "The yogurt bowl contains 200 g of yogurt, a handful of berries, and 1 tablespoon of honey."
+    },
+    {
+      "id": "fish-taco-servings",
+      "passed": false,
+      "failures": [
+        "missing Fish Tacos"
+      ],
+      "answer": "The fish taco recipe serves 2 people."
+    },
+    {
+      "id": "give-lentil-soup",
+      "passed": true,
+      "failures": [],
+      "answer": "Here is the recipe for Lentil Soup:\n\n**Lentil Soup**\n\n**Ingredients:**\n- 150 g lentils\n- 1 carrot\n- 1 celery stalk"
+    },
+    {
+      "id": "parfait-calories",
+      "passed": true,
+      "failures": [],
+      "answer": "The Berry Parfait contains 310 calories."
+    },
+    {
+      "id": "two-vegan",
+      "passed": true,
+      "failures": [],
+      "answer": "The vegan recipes are Garden Tacos and Coconut Curry.\n\n**Garden Tacos**\n- 4 tortillas\n- 1 avocado\n\n**Coconut Curry**\n- 200 ml coconut milk\n- 1 sweet potato"
+    },
+    {
+      "id": "two-italian",
+      "passed": true,
+      "failures": [],
+      "answer": "Based on the provided recipes, the Italian ones are:\n\n1.  **Margherita Flatbread**\n    *   **Ingredients:** 1 flatbread, 2 tomatoes\n2.  **Pesto Pasta**\n    *   **Ingredients:** 200 g pasta, 2 tablespoons pesto"
+    },
+    {
+      "id": "two-under-400",
+      "passed": false,
+      "failures": [
+        "mentioned Meat Lasagna"
+      ],
+      "answer": "Kale Salad (180 calories) and Tomato Juice (90 calories) are under 400 calories.\n\n**Kale Salad**\n- **Calories:** 180\n- **Ingredients:** 100 g kale, 1 lemon\n\n**Tomato Juice**\n- **Calories:** 90\n- **Ingredients:** 3 tomatoes\n\nMeat Lasagna (1500 calories) is over 400 calories."
+    },
+    {
+      "id": "two-with-chicken",
+      "passed": true,
+      "failures": [],
+      "answer": "The recipes that use chicken are Roast Chicken and Chicken Soup."
+    },
+    {
+      "id": "two-gluten-free",
+      "passed": true,
+      "failures": [],
+      "answer": "Here are the gluten-free recipes:\n\n**Rice Porridge**\nIngredients:\n- 100 g rice\n- 300 ml water\n\n**Grilled Fish**\nIngredients:\n- 2 fish fillets\n- 1 lemon"
+    },
+    {
+      "id": "two-soups",
+      "passed": true,
+      "failures": [],
+      "answer": "The recipes that are soups are:\n\n1.  **Minestrone**\n2.  **Chicken Noodle Soup**"
+    },
+    {
+      "id": "two-without-nuts",
+      "passed": true,
+      "failures": [],
+      "answer": "The recipes that contain no nuts are Fruit Salad and Honey Yogurt.\n\n**Fruit Salad**\n- 1 apple\n- 1 orange\n\n**Honey Yogurt**\n- 200 g yogurt\n- 1 tablespoon honey"
+    },
+    {
+      "id": "two-breakfasts",
+      "passed": true,
+      "failures": [],
+      "answer": "The recipes that are breakfast are:\n\n1. **Oatmeal**\n   - Ingredients: 50 g oats, 200 ml milk\n\n2. **Egg Muffins**\n   - Ingredients: 4 eggs, 1 pepper"
+    },
+    {
+      "id": "what-is-bechamel",
+      "passed": true,
+      "failures": [],
+      "answer": "Bechamel (often spelled B\u00e9chamel) is one of the five classic mother sauces in French cuisine. It is a creamy white sauce made by cooking a roux (a mixture of butter and flour) in milk until it thickens. It is typically seasoned with salt, white pepper, and sometimes a pinch of nutmeg. Bechamel is versatile and serves as the base for many other sauces, such as Mornay (with cheese) or Velout\u00e9 (with meat stock), and is commonly used in layered dishes like lasagna, souffl\u00e9s, and gratins."
+    },
+    {
+      "id": "how-to-blanch",
+      "passed": true,
+      "failures": [],
+      "answer": "To blanch vegetables, follow these steps:\n\n1. **Prepare the Vegetables**: Cut the vegetables into uniform pieces to ensure even cooking. Wash them thoroughly.\n2. **Boil Water**: Bring a large pot of water to a rolling boil. Add salt to the water (about 1 tablespoon per gallon) to help preserve color and flavor.\n3. **Blanch**: Submerge the vegetables in the boiling water for a short period. The time depends on the type and size of the vegetable (typically 30 seconds to 2 minutes for small pieces, up to 5-10 minutes for larger or denser vegetables like carrots or potatoes).\n4. **Ice Bath**: Immediately transfer the vegetables from the boiling water into a bowl of ice water (a \"shock bath\"). This stops the cooking process instantly, preserving the vibrant color and crisp-tender texture.\n5. **Drain and Use**: Drain the vegetables well once cooled. They can be used immediately in salads, stir-fries, or other dishes, or frozen for later use.\n\nThis technique is commonly used to prepare vegetables for freezing, canning, or serving to enhance their color, flavor, and nutritional retention."
+    },
+    {
+      "id": "substitute-buttermilk",
+      "passed": true,
+      "failures": [],
+      "answer": "You can substitute buttermilk with several common household ingredients, depending on whether you need a quick acidic replacement for baking or a creamy texture. Here are the best options:\n\n1.  **Milk + Vinegar or Lemon Juice (Most Common)**\n    *   **Ratio:** For each cup of buttermilk, mix 1 tablespoon of white vinegar or lemon juice with enough regular milk (whole or 2% works best) to make a full cup.\n    *   **Method:** Stir the mixture and let it sit for 5\u201310 minutes until it slightly curdles and thickens. This mimics the acidity and thickness of buttermilk.\n\n2.  **Milk + White Vinegar**\n    *   Same as above. This is often considered the best 1:1 substitute for baking (e.g., pancakes, biscuits, cakes).\n\n3.  **Plain Yogurt thinned with Milk**\n    *   **Ratio:** Mix 3/4 cup of plain yogurt with 1/4 cup of milk (for one cup of buttermilk).\n    *   **Note:** Use full-fat yogurt for best results. If the yogurt is very thick, add a little more milk to reach the desired consistency.\n\n4.  **Sour Cream thinned with Water or Milk**\n    *   **Ratio:** Mix 3/4 cup of sour cream with 1/4 cup of water or milk.\n    *   **Note:** This is slightly richer than buttermilk, so it may result in a richer final product.\n\n5.  **Kefir or Cultured Milk**\n    *   If you have kefir, it can be used in a 1:1 ratio directly. It is naturally tangy and cultured, making it a very close match to buttermilk.\n\n6.  **Cream of Tartar + Milk**\n    *   **Ratio:** Mix 1 1/2 teaspoons of cream of tartar with 1 cup of milk.\n    *   Let it sit for a few minutes before using. This works well for baking where the acid is needed to react with baking soda.\n\n**Tips:**\n*   For baking, the acidic substitutes (vinegar/lemon juice) are best because they replicate the chemical reaction with baking soda.\n*   For recipes where buttermilk is used for its creamy tang (like sauces or marinades), yogurt or sour cream thinned with milk may yield a better flavor profile.\n*   Always use cold ingredients for the best results in baking."
+    },
+    {
+      "id": "what-is-saute",
+      "passed": true,
+      "failures": [],
+      "answer": "To saut\u00e9 means to cook food quickly in a small amount of fat (such as butter or oil) in a frying pan over relatively high heat. The term comes from the French word *sauter*, which means \"to jump,\" because the food is typically stirred or shaken in the pan to prevent sticking and ensure even cooking. This technique is commonly used for vegetables, thin slices of meat, and seafood, and it differs from frying in that it uses less fat and higher heat for a shorter duration."
+    },
+    {
+      "id": "baking-soda-vs-powder",
+      "passed": true,
+      "failures": [],
+      "answer": "The primary difference between baking soda and baking powder is their chemical composition and how they react to create leavening.\n\n**Baking soda** (sodium bicarbonate) is a pure leavening agent that is alkaline. It requires an **acidic ingredient** in the recipe (such as buttermilk, yogurt, lemon juice, vinegar, or honey) and a liquid to activate. Without an acid, baking soda will not release the carbon dioxide gas needed to make baked goods rise, and it can leave a bitter, soapy taste.\n\n**Baking powder** is a complete leavening agent that contains baking soda **plus a dry acid** (such as cream of tartar or sodium aluminum sulfate) and a stabilizer (usually cornstarch). Because it already contains an acid, baking powder does not need any additional acidic ingredient to work. There are two types:\n*   **Single-acting baking powder:** Reacts immediately when mixed with liquid.\n*   **Double-acting baking powder:** Reacts once when mixed with liquid and again when exposed to heat in the oven. This is the most common type found in stores.\n\n**Key Takeaways:**\n*   **Substitution:** You generally cannot substitute them 1:1. If a recipe calls for baking soda and you only have baking powder, you need to use about 3 times as much baking powder (e.g., 1 teaspoon of baking powder for every 1/4 teaspoon of baking soda). If a recipe calls for baking powder and you only have baking soda, you need to add an acid (like 1/2 teaspoon of cream of tartar per 1/4 teaspoon of baking soda) to make it work, but it will not be identical.\n*   **Flavor:** Using too much baking soda can result in a soapy or metallic taste, while too much baking powder can result in a bitter or overly salty taste."
+    },
+    {
+      "id": "temper-chocolate",
+      "passed": true,
+      "failures": [],
+      "answer": "Tempering chocolate involves heating and cooling it to specific temperatures to stabilize its cocoa butter crystals, resulting in a glossy finish and a crisp snap. The process varies slightly depending on whether you are working with dark, milk, or white chocolate.\n\nHere is the general method for tempering chocolate using the **reseed method** (the most common for home cooks):\n\n### Method 1: Reseeding (Melting in Batches)\n\n**Tempering Points:**\n*   **Dark Chocolate:** Melt to 45\u201350\u00b0C (113\u2013122\u00b0F). Cool to 27\u201328\u00b0C (81\u201382\u00b0F). Warm to 31\u201332\u00b0C (88\u201390\u00b0F).\n*   **Milk Chocolate:** Melt to 40\u201345\u00b0C (104\u2013113\u00b0F). Cool to 26\u201327\u00b0C (79\u201381\u00b0F). Warm to 29\u201330\u00b0C (84\u201386\u00b0F).\n*   **White Chocolate:** Melt to 35\u201340\u00b0C (95\u2013104\u00b0F). Cool to 25\u201326\u00b0C (77\u201379\u00b0F). Warm to 28\u201329\u00b0C (82\u201384\u00b0F).\n\n**Steps:**\n1.  **Chop:** Finely chop the chocolate. Set aside about 2/3 of the total amount; keep the remaining 1/3 aside as \"seeds.\"\n2.  **Melt:** Melt the 2/3 portion in a dry bowl over a double boiler (bain-marie) or in short bursts in the microwave. Ensure the temperature reaches the \"melt\" temperature listed above (e.g., 50\u00b0C for dark). This melts all existing crystal structures.\n3.  **Cool and Seed:** Remove from heat. Add the reserved 1/3 of cold, un-melted chocolate. Stir constantly. The cold chocolate acts as \"seeds\" to start forming stable crystals.\n4.  **Cool Down:** Continue stirring as the mixture cools. The temperature should drop to the \"working\" low point (e.g., 27\u201328\u00b0C for dark). You may need to work on a cool marble or granite slab to speed up cooling if it resists dropping in temperature.\n5.  **Warm Up Slightly:** If the chocolate feels thick or clumpy, or to ensure it\u2019s workable, gently warm it to the final working temperature (e.g., 31\u201332\u00b0C for dark). Do not exceed this, or you will re-melt the stable crystals.\n6.  **Test:** Dip a knife blade or toothpick into the chocolate and let it set at room temperature. If it sets in 3\u20135 minutes, is glossy, and snaps cleanly, it is tempered. If it looks dull or soft, repeat the process.\n\n### Method 2: Microwave Method (For Small Batches)\n\n1.  **Melt 75%:** Place 75% of your chopped chocolate in a microwave-safe bowl. Heat in 20-second intervals, stirring after each, until fully melted and warm (around 45\u201350\u00b0C for dark).\n2.  **Add the Rest:** Remove from microwave. Stir in the remaining 25% of cold chocolate.\n3.  **Stir and Cool:** Stir continuously until smooth. The mixture will cool down. Check the temperature; it should reach the working range. If it gets too thick, warm it in 5-second intervals until smooth and workable.\n\n### Key Tips for Success:\n*   **Dry Equipment:** Ensure all bowls, spoons, and tools are perfectly dry. Even a tiny drop of water will cause the chocolate to seize (become grainy and solid).\n*   **No Overheating:** Do not overheat the chocolate, as scorching flavors or altering the fat structure makes it untemperable.\n*   **Temperature Control:** A digital candy thermometer is highly recommended for accuracy.\n*   **Patience:** Stir constantly during cooling to encourage uniform crystal formation.\n\nIf you prefer a detailed recipe with specific troubleshooting steps, you can refer to standard culinary resources like **America's Test Kitchen** or **Serious Eats** for their specific tempering guides."
+    },
+    {
+      "id": "what-is-chiffonade",
+      "passed": true,
+      "failures": [],
+      "answer": "A **chiffonade** is a specific knife-cut technique in culinary arts used to create thin, ribbon-like strips of food.\n\n### How it is made:\n1.  **Stack or Roll:** First, thinly slice the ingredient (typically leafy greens like basil, spinach, or herbs) into long strips. These are then stacked neatly. Alternatively, you can roll up loose leaves into a tight cigar shape.\n2.  **Slice:** Using a sharp chef\u2019s knife or a santoku knife, slice the stacked or rolled leaves crosswise into thin, even ribbons.\n\n### Common Uses:\n*   **Garnishing:** It is primarily used as a garnish for salads, pasta, soups, or desserts.\n*   **Herbs:** Basil chiffonade is a classic topping for Caprese salads or pizza.\n*   **Chocolate:** Chiffonade can also be made with solid chocolate, resulting in delicate chocolate shavings for decorating cakes or hot drinks.\n\nThe term \"chiffonade\" is French for \"little ribbons,\" reflecting the delicate, gauze-like appearance of the cut."
+    },
+    {
+      "id": "rest-meat",
+      "passed": true,
+      "failures": [],
+      "answer": "You rest meat after cooking to allow the internal temperature to even out and, more importantly, to allow the muscle fibers to relax and reabsorb the juices that were forced to the surface during cooking.\n\nWhen meat is heated, the proteins denature and the muscle fibers contract, squeezing out moisture. If you slice into the meat immediately, this accumulated juice runs out onto the cutting board, resulting in drier meat. Resting (typically for 5\u201315 minutes depending on the cut and size) allows the fibers to relax. This relaxation reduces the pressure on the juices, allowing them to redistribute back into the meat, which leads to a juicier and more flavorful final product."
+    },
+    {
+      "id": "smoke-point",
+      "passed": true,
+      "failures": [],
+      "answer": "The smoke point of oil is not a single value; it varies significantly depending on the specific type of oil and its level of refinement. Generally, the smoke point is the temperature at which an oil begins to break down, producing visible smoke and potentially harmful compounds.\n\nHere are the approximate smoke points for common cooking oils:\n\n*   **High Smoke Point Oils (suitable for frying, saut\u00e9ing, and grilling):**\n    *   Avocado oil: 520\u00b0F (271\u00b0C)\n    *   Safflower oil: 505\u00b0F (263\u00b0C)\n    *   Sunflower oil: 440\u2013450\u00b0F (227\u2013232\u00b0C)\n    *   Soybean oil: 450\u00b0F (232\u00b0C)\n    *   Canola oil: 400\u2013450\u00b0F (204\u2013232\u00b0C)\n    *   Peanut oil: 450\u00b0F (232\u00b0C)\n\n*   **Moderate Smoke Point Oils (suitable for baking, roasting, and light saut\u00e9ing):**\n    *   Vegetable oil: 400\u2013450\u00b0F (204\u2013232\u00b0C)\n    *   Cottonseed oil: 400\u00b0F (204\u00b0C)\n    *   Refined grapeseed oil: 420\u00b0F (216\u00b0C)\n\n*   **Lower Smoke Point Oils (suitable for low-heat cooking, dressings, and finishing):**\n    *   Olive oil (refined): 468\u00b0F (242\u00b0C)\n    *   Olive oil (extra virgin): 375\u2013400\u00b0F (190\u2013204\u00b0C)\n    *   Refined coconut oil: 450\u00b0F (232\u00b0C)\n    *   Unrefined coconut oil: 350\u00b0F (177\u00b0C)\n    *   Butter: 350\u00b0F (177\u00b0C)\n\n**Key Takeaway:** For high-heat cooking like deep-frying or stir-frying, choose oils with a smoke point above 400\u00b0F (204\u00b0C), such as avocado, peanut, or canola oil. For low-heat cooking or raw applications, extra virgin olive oil or unrefined nut oils are excellent choices."
+    },
+    {
+      "id": "fold-egg-whites",
+      "passed": true,
+      "failures": [],
+      "answer": "To fold egg whites into a batter or mixture, follow these steps to maintain their volume and fluffiness:\n\n1.  **Start with a small amount**: Scoop a small spoonful (about 1/4 to 1/2 cup) of the stiffly beaten egg whites into the main batter or mixture first. Gently mix this in until fully incorporated. This reduces the overall thickness of the batter, making it easier to incorporate the rest of the egg whites without deflating them.\n2.  **Use the right tools**: Use a large rubber spatula or a fork. Avoid using a whisk or electric mixer for this step, as it will beat the air out of the egg whites.\n3.  **Fold, don\u2019t stir**: With the egg whites on top of the batter, use a \"cut and fold\" motion:\n    *   Insert the spatula vertically down the center of the bowl.\n    *   Drag it along the bottom of the bowl from the far side toward you.\n    *   As you reach the front, lift the spatula and rotate it 180 degrees (flip it over) to bring the batter over the top of the egg whites.\n    *   Turn the bowl slightly (about a quarter turn) as you repeat this motion.\n4.  **Be gentle and thorough**: Continue this gentle folding motion until just a few white streaks remain. Do not overmix, as this will deflate the egg whites and result in a dense final product.\n\n**Key Tip**: Always ensure the bowl and utensils are completely clean and dry (free of any fat or oil) before beating the egg whites, as even a small amount of grease can prevent them from stiffening properly."
+    },
+    {
+      "id": "what-is-a-mother-sauce",
+      "passed": true,
+      "failures": [],
+      "answer": "A mother sauce (or \"parent sauce\") is one of five basic sauces in French cuisine that serve as the foundation for creating many derivative sauces. The five traditional mother sauces are:\n\n1.  **B\u00e9chamel**: A white sauce made from a white roux and milk.\n2.  **Velout\u00e9**: A light brown sauce made from a white roux and a light meat or fish stock.\n3.  **Espagnole**: A brown sauce made from a brown roux and meat stock.\n4.  **Tomato Sauce**: A reddish sauce made from tomatoes, often thickened with a roux.\n5.  **Hollandaise**: A yellow, emulsified sauce made from egg yolks and butter (this is the only mother sauce not based on a roux).\n\nThese sauces were codified by Auguste Escoffier in the early 20th century. By adding herbs, spices, vegetables, or other liquids to these bases, chefs can create hundreds of different secondary and tertiary sauces."
+    }
+  ]
+}

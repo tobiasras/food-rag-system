@@ -64,6 +64,72 @@ The model calls `search_recipes` for a dish name or a loose description, `query_
 
 The response trace records tool-selection time, retrieval time, the condense pass, generation time, context size, and token counts.
 
+
+
+## Evaluation results
+
+In the latest recorded evaluation run, retrieval passed **36 of 60 cases
+(60%)**, while generation passed **53 of 60 cases (88.3%)**.
+
+The retrieval pipeline handled many direct recipe searches and common
+structured constraints correctly. Most failures came from selecting the wrong
+tool or mapping a constraint to the wrong argument, especially `diets`,
+`meal_types`, `dish_types`, and `exclude_cautions`. Some strict combinations
+also returned no recipes.
+
+Generation was considerably more reliable. Six failures occurred because the
+answer gave the requested fact but omitted the expected recipe name. One
+additional answer mentioned a recipe that the test expected it to exclude.
+These results indicate that retrieval routing and argument selection are the
+main areas for improvement.
+
+The evaluations call a language model, so individual results can vary between
+runs. The complete case results are available through the **Evals** page and
+`GET /eval/reports`.
+
+
+## Conclusion
+Overall, the project achieved its main goals. The ontology works well, and the
+language model generally produces useful answers. The main area for improvement
+is retrieval, where the model sometimes selects a suboptimal tool or maps a
+constraint to the wrong argument.
+
+Dataset quality also affects the results. I found several inconsistent labels;
+for example, a barbecue baby back ribs recipe was labeled as vegan. Although
+the generation stage often avoids presenting these mismatches, cleaning the
+source data and improving retrieval routing would make the system more
+reliable.
+
+## Use of AI
+
+I used AI assistance in the following areas:
+
+**Documentation**
+
+I used AI to review my writing, improve its phrasing, and summarize parts of
+the codebase. I reviewed all generated text and revised much of it. The overall structure was creted on my own.
+
+**Ontology**
+
+I used an LLM to help set up the ontology.
+
+**API**
+
+I used LLMs to help set up the Fuseki, Qdrant, and OpenAI clients, as well as
+some boilerplate code. My usual process was to create the files and empty
+functions, connect the components, and write comments describing the intended
+behavior. I then asked the AI to complete the individual functions. This
+approach helped me maintain an overview of the implementation instead of
+allowing an LLM agent to make large, unsupervised changes.
+
+**Web UI**
+
+The web interface was fully implemented using LLM coding agents, very litte interaction.
+
+
+i use a tool that makes all llm changes as pull requests so i can always review the changes
+
+
 # HOW TO RUN
 
 There are two ways to run the app:
@@ -71,11 +137,11 @@ There are two ways to run the app:
 1. **[Sample version (recommended)](docs/sample_app.md)** — loads 250 prepared
 
    recipes using Docker only. No Python installation or dataset download is
-     required.
+      required.
 2. **[Full dataset](docs/full_app.md)** — builds the graph and embeddings for
 
    all 39,447 recipes. This requires Python, the source dataset, more disk
-     space, and significantly more setup time.
+      space, and significantly more setup time.
 
 ## Evaluation tests
 
@@ -87,8 +153,6 @@ inside the API container:
 docker compose exec api sh eval/run.sh
 ```
 
-
-
 The retrieval evaluation checks whether the model selects the expected tools,
 produces the expected arguments, and retrieves the expected recipes. The
 generation evaluation checks the generated answers for required and forbidden
@@ -99,3 +163,6 @@ any case fails. It also writes JSON reports that can be viewed from the
 **Evals** page in the web app or through `GET /eval/reports`. Because these
 evaluations call the configured language model, they require a valid
 `DTU_CAMPUS_AI_KEY`, and results may vary slightly between runs.
+
+
+

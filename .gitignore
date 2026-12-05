@@ -39,8 +39,6 @@ data/vectors/
 !data/sample/recipes.parquet
 notes/
 
-# Eval runs
-api/eval/reports/
 
 # Web
 web/node_modules/
