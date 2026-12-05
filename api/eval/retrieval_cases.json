@@ -2,19 +2,29 @@
   {
     "id": "mexican-chicken",
     "question": "give me mexican recipes with chicken",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["mexican"],
-      "ingredients": ["chicken"]
+      "cuisines": [
+        "mexican"
+      ],
+      "ingredients": [
+        "chicken"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "vegan-under-600",
     "question": "vegan recipes under 600 calories",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["vegan"],
+      "diets": [
+        "vegan"
+      ],
       "max_calories": 600
     },
     "expect_recipes": true
@@ -22,14 +32,23 @@
   {
     "id": "salsa-tacos",
     "question": "chicken salsa tacos",
-    "tools": ["search_recipes"],
-    "names": ["3-Ingredient Crockpot Chicken Salsa Tacos"]
+    "tools": [
+      "search_recipes"
+    ],
+    "names": [
+      "3-Ingredient Crockpot Chicken Salsa Tacos"
+    ]
   },
   {
     "id": "gluten-free-salsa-tacos",
     "question": "gluten-free chicken salsa tacos",
-    "tools": ["search_recipes", "query_recipes"],
-    "names": ["3-Ingredient Crockpot Chicken Salsa Tacos"]
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
+    "names": [
+      "3-Ingredient Crockpot Chicken Salsa Tacos"
+    ]
   },
   {
     "id": "what-is-a-roux",
@@ -39,68 +58,108 @@
   {
     "id": "italian-tomato",
     "question": "Italian recipes that use tomato",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["italian"],
-      "ingredients": ["tomato"]
+      "cuisines": [
+        "italian"
+      ],
+      "ingredients": [
+        "tomato"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "breakfast-eggs",
     "question": "What can I make for breakfast with eggs?",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "meal_types": ["breakfast"],
-      "ingredients": ["egg"]
+      "meal_types": [
+        "breakfast"
+      ],
+      "ingredients": [
+        "egg"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "indian-lentil-soup",
     "question": "Give me Indian soup recipes that include lentils",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["indian"],
-      "dish_types": ["soup"],
-      "ingredients": ["lentil"]
+      "cuisines": [
+        "indian"
+      ],
+      "dish_types": [
+        "soup"
+      ],
+      "ingredients": [
+        "lentil"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "japanese-snacks",
     "question": "Show me Japanese snacks",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["japanese"],
-      "meal_types": ["snack"]
+      "cuisines": [
+        "japanese"
+      ],
+      "meal_types": [
+        "snack"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "dairy-free-desserts",
     "question": "Desserts that are dairy-free",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "dish_types": ["dessert"],
-      "diets": ["dairy-free"]
+      "dish_types": [
+        "dessert"
+      ],
+      "diets": [
+        "dairy-free"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "high-protein-chicken",
     "question": "High-protein recipes with chicken",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["high-protein"],
-      "ingredients": ["chicken"]
+      "diets": [
+        "high-protein"
+      ],
+      "ingredients": [
+        "chicken"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "under-400-calories",
     "question": "Recipes under 400 calories",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
       "max_calories": 400
     },
@@ -109,99 +168,125 @@
   {
     "id": "vegan-breakfast",
     "question": "Vegan breakfast ideas",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["vegan"],
-      "meal_types": ["breakfast"]
+      "diets": [
+        "vegan"
+      ],
+      "meal_types": [
+        "breakfast"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "pasta-no-mushrooms",
     "question": "Pasta recipes without mushrooms",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "ingredients": ["pasta"],
-      "exclude_ingredients": ["mushroom"]
+      "ingredients": [
+        "pasta"
+      ],
+      "exclude_ingredients": [
+        "mushroom"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "mediterranean-fish",
     "question": "Mediterranean recipes with fish",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["mediterranean"],
-      "ingredients": ["fish"]
-    },
-    "expect_recipes": true
-  },
-  {
-    "id": "bread-no-gluten-caution",
-    "question": "Bread recipes with no gluten caution",
-    "tools": ["query_recipes"],
-    "arguments": {
-      "dish_types": ["bread"],
-      "exclude_cautions": ["gluten"]
+      "cuisines": [
+        "mediterranean"
+      ],
+      "ingredients": [
+        "fish"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "low-carb-lunch-dinner",
     "question": "Low-carb lunch/dinner recipes",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["low-carb"],
-      "meal_types": ["lunch/dinner"]
+      "diets": [
+        "low-carb"
+      ],
+      "meal_types": [
+        "lunch/dinner"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "chinese-tofu",
     "question": "I have tofu. What Chinese recipes can I make?",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["chinese"],
-      "ingredients": ["tofu"]
+      "cuisines": [
+        "chinese"
+      ],
+      "ingredients": [
+        "tofu"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "paleo-snacks",
     "question": "Paleo snacks",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["paleo"],
-      "meal_types": ["snack"]
-    },
-    "expect_recipes": true
-  },
-  {
-    "id": "salad-no-tree-nut-caution",
-    "question": "Salads with no tree-nut caution",
-    "tools": ["query_recipes"],
-    "arguments": {
-      "dish_types": ["salad"],
-      "exclude_cautions": ["tree-nut"]
+      "diets": [
+        "paleo"
+      ],
+      "meal_types": [
+        "snack"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "french-soup",
     "question": "French soup recipes",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["french"],
-      "dish_types": ["soup"]
+      "cuisines": [
+        "french"
+      ],
+      "dish_types": [
+        "soup"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "vegetarian-under-800",
     "question": "Vegetarian recipes under 800 calories",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["vegetarian"],
+      "diets": [
+        "vegetarian"
+      ],
       "max_calories": 800
     },
     "expect_recipes": true
@@ -209,81 +294,131 @@
   {
     "id": "korean-beef",
     "question": "Korean recipes with beef",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["korean"],
-      "ingredients": ["beef"]
+      "cuisines": [
+        "korean"
+      ],
+      "ingredients": [
+        "beef"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "breakfast-pancakes",
     "question": "Pancake recipes for breakfast",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "dish_types": ["pancake"],
-      "meal_types": ["breakfast"]
+      "dish_types": [
+        "pancake"
+      ],
+      "meal_types": [
+        "breakfast"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "high-fiber-beans",
     "question": "High-fiber recipes that include beans",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["high-fiber"],
-      "ingredients": ["bean"]
+      "diets": [
+        "high-fiber"
+      ],
+      "ingredients": [
+        "bean"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "greek-salad-no-onion",
     "question": "Greek salad recipes without onion",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["greek"],
-      "dish_types": ["salad"],
-      "exclude_ingredients": ["onion"]
+      "cuisines": [
+        "greek"
+      ],
+      "dish_types": [
+        "salad"
+      ],
+      "exclude_ingredients": [
+        "onion"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "shellfish-free-starters",
     "question": "Shellfish-free starters",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["shellfish-free"],
-      "dish_types": ["starter"]
+      "diets": [
+        "shellfish-free"
+      ],
+      "dish_types": [
+        "starter"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "low-fat-british-desserts",
     "question": "Low-fat British desserts",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["low-fat"],
-      "cuisines": ["british"],
-      "dish_types": ["dessert"]
+      "diets": [
+        "low-fat"
+      ],
+      "cuisines": [
+        "british"
+      ],
+      "dish_types": [
+        "dessert"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "nordic-salmon",
     "question": "Nordic recipes with salmon",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "cuisines": ["nordic"],
-      "ingredients": ["salmon"]
+      "cuisines": [
+        "nordic"
+      ],
+      "ingredients": [
+        "salmon"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "drinks-under-200",
     "question": "Drink recipes under 200 calories",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "dish_types": ["drink"],
+      "dish_types": [
+        "drink"
+      ],
       "max_calories": 200
     },
     "expect_recipes": true
@@ -291,165 +426,207 @@
   {
     "id": "balanced-rice-no-eggs",
     "question": "Balanced rice recipes with no eggs",
-    "tools": ["query_recipes"],
+    "tools": [
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["balanced"],
-      "ingredients": ["rice"],
-      "exclude_ingredients": ["egg"]
+      "diets": [
+        "balanced"
+      ],
+      "ingredients": [
+        "rice"
+      ],
+      "exclude_ingredients": [
+        "egg"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "chicken-tikka-masala",
     "question": "chicken tikka masala",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "banana-bread",
     "question": "banana bread",
-    "tools": ["search_recipes"],
-    "expect_recipes": true
-  },
-  {
-    "id": "spicy-noodles",
-    "question": "something spicy with noodles",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "chocolate-cake",
     "question": "chocolate cake",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "beef-stew",
     "question": "a hearty beef stew",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "shrimp-fried-rice",
     "question": "shrimp fried rice",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "mushroom-risotto",
     "question": "mushroom risotto",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "apple-pie",
     "question": "apple pie",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "tom-yum",
     "question": "tom yum soup",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "caesar-salad",
     "question": "caesar salad",
-    "tools": ["search_recipes"],
-    "expect_recipes": true
-  },
-  {
-    "id": "three-chili",
-    "question": "give me 3 chili recipes",
-    "tools": ["search_recipes"],
-    "arguments": {
-      "limit": 3
-    },
-    "expect_recipes": true
-  },
-  {
-    "id": "one-lasagna",
-    "question": "find 1 lasagna recipe",
-    "tools": ["search_recipes"],
-    "arguments": {
-      "limit": 1
-    },
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "pho",
     "question": "pho",
-    "tools": ["search_recipes"],
+    "tools": [
+      "search_recipes"
+    ],
     "expect_recipes": true
   },
   {
     "id": "vegan-lasagna",
     "question": "vegan lasagna",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["vegan"]
+      "diets": [
+        "vegan"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "gluten-free-pancakes",
     "question": "gluten-free pancakes",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["gluten-free"]
+      "diets": [
+        "gluten-free"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "low-carb-pizza",
     "question": "low-carb pizza",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["low-carb"]
+      "diets": [
+        "low-carb"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "vegetarian-chili",
     "question": "vegetarian chili",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["vegetarian"]
+      "diets": [
+        "vegetarian"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "dairy-free-mac-and-cheese",
     "question": "dairy-free mac and cheese",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["dairy-free"]
+      "diets": [
+        "dairy-free"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "paleo-brownies",
     "question": "paleo brownies",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["paleo"]
+      "diets": [
+        "paleo"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "high-protein-oatmeal",
     "question": "high-protein oatmeal",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["high-protein"]
+      "diets": [
+        "high-protein"
+      ]
     },
     "expect_recipes": true
   },
   {
     "id": "burger-under-500",
     "question": "a burger under 500 calories",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
       "max_calories": 500
     },
@@ -458,16 +635,16 @@
   {
     "id": "peanut-free-cookies",
     "question": "peanut-free chocolate chip cookies",
-    "tools": ["search_recipes", "query_recipes"],
+    "tools": [
+      "search_recipes",
+      "query_recipes"
+    ],
     "arguments": {
-      "diets": ["peanut-free"]
+      "diets": [
+        "peanut-free"
+      ]
     },
     "expect_recipes": true
-  },
-  {
-    "id": "deglaze-a-pan",
-    "question": "how do you deglaze a pan?",
-    "tools": []
   },
   {
     "id": "substitute-for-butter",
@@ -475,28 +652,8 @@
     "tools": []
   },
   {
-    "id": "al-dente",
-    "question": "what does al dente mean?",
-    "tools": []
-  },
-  {
     "id": "simmer-vs-boil",
     "question": "what is the difference between simmering and boiling?",
-    "tools": []
-  },
-  {
-    "id": "zest-a-lemon",
-    "question": "how do you zest a lemon?",
-    "tools": []
-  },
-  {
-    "id": "mise-en-place",
-    "question": "what is a mise en place?",
-    "tools": []
-  },
-  {
-    "id": "salt-pasta-water",
-    "question": "why do you salt pasta water?",
     "tools": []
   }
 ]

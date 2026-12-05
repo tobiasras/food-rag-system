@@ -16,6 +16,18 @@ services:
       start_period: 5s
     restart: unless-stopped
 
+  qdrant-loader:
+    profiles: ["tools"]
+    build: ./scripts/qdrant
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      VECTORS_PATH: ${VECTORS_PATH:-/data/sample/recipes.parquet}
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
   fuseki:
     image: secoresearch/fuseki:6.2.0
     environment:
@@ -26,7 +38,7 @@ services:
     volumes:
       - fuseki_data:/fuseki-base/databases
       - ./fuseki/assembler.ttl:/fuseki-base/configuration/assembler.ttl:ro
-      - ./data/knowledge_graph:/data/knowledge_graph:ro
+      - ./data:/data:ro
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:3030/$$/ping"]
       interval: 5s

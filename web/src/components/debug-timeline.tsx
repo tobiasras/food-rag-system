@@ -153,7 +153,14 @@ function Fold({ title, children }: { title: string; children: ReactNode }) {
 function retrievalPasses(tools: ToolCall[], trace: AskTrace | null) {
   const reported = trace?.passes ?? []
   if (reported.length === 0) {
-    return [{ pass: 1, selection_ms: trace?.tool_selection_ms, tools }]
+    return [
+      {
+        pass: 1,
+        selection_ms: trace?.tool_selection_ms,
+        condensed: undefined,
+        tools,
+      },
+    ]
   }
   return reported.map((item) => ({
     pass: item.pass,

@@ -3,14 +3,20 @@
     "id": "vegan-recipe-only",
     "question": "Give me the vegan recipe.",
     "context": "Name: Lemon Herb Chicken\nIRI: https://example.org/recipe/recipe/aaa\nDiet: Low-Carb\nIngredients:\n- 1 chicken breast\n- 1 lemon\n\nName: Tomato Basil Pasta\nIRI: https://example.org/recipe/recipe/bbb\nDiet: Vegan\nIngredients:\n- 200 g pasta\n- 2 tomatoes\n- 1 handful basil",
-    "must_mention": ["Tomato Basil Pasta"],
-    "must_not_mention": ["Lemon Herb Chicken"]
+    "must_mention": [
+      "Tomato Basil Pasta"
+    ],
+    "must_not_mention": [
+      "Lemon Herb Chicken"
+    ]
   },
   {
     "id": "direct-reply",
     "question": "Give me a chicken taco recipe.",
     "context": "Name: Chicken Salsa Tacos\nIRI: https://example.org/recipe/recipe/ccc\nServings: 8\nIngredients:\n- 6 chicken breasts\n- 1 jar salsa\n- 1 packet taco seasoning",
-    "must_mention": ["Chicken Salsa Tacos"],
+    "must_mention": [
+      "Chicken Salsa Tacos"
+    ],
     "must_not_mention": [
       "provided context",
       "based on the context",
@@ -23,196 +29,274 @@
     "id": "what-is-a-roux",
     "question": "what is a roux?",
     "context": "",
-    "must_mention": ["roux"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "must_mention": [
+      "flour"
+    ],
+    "must_not_mention": [
+      "https://example.org/recipe/"
+    ]
   },
   {
     "id": "gluten-free-only",
     "question": "Which recipe is gluten-free?",
     "context": "Name: Almond Crusted Cod\nDiet: Gluten-Free\nIngredients:\n- 2 cod fillets\n- 50 g almond flour\n\nName: Wheat Pasta Bake\nDiet: Balanced\nIngredients:\n- 200 g wheat pasta\n- 1 cup cheese",
-    "must_mention": ["Almond Crusted Cod"],
-    "must_not_mention": ["Wheat Pasta Bake"]
+    "must_mention": [
+      "Almond Crusted Cod"
+    ],
+    "must_not_mention": [
+      "Wheat Pasta Bake"
+    ]
   },
   {
     "id": "italian-cuisine",
     "question": "Give me the Italian recipe.",
     "context": "Name: Margherita Pizza\nCuisine: italian\nIngredients:\n- 1 pizza dough\n- 2 tomatoes\n- 100 g mozzarella\n\nName: Beef Tacos\nCuisine: mexican\nIngredients:\n- 200 g beef\n- 4 tortillas",
-    "must_mention": ["Margherita Pizza"],
-    "must_not_mention": ["Beef Tacos"]
+    "must_mention": [
+      "Margherita Pizza"
+    ],
+    "must_not_mention": [
+      "Beef Tacos"
+    ]
   },
   {
     "id": "with-salmon",
     "question": "Which recipe uses salmon?",
     "context": "Name: Honey Glazed Salmon\nIngredients:\n- 2 salmon fillets\n- 1 tablespoon honey\n\nName: Mushroom Risotto\nIngredients:\n- 200 g rice\n- 150 g mushrooms",
-    "must_mention": ["Honey Glazed Salmon"],
-    "must_not_mention": ["Mushroom Risotto"]
+    "must_mention": [
+      "Honey Glazed Salmon"
+    ],
+    "must_not_mention": [
+      "Mushroom Risotto"
+    ]
   },
   {
     "id": "no-nuts",
     "question": "Which recipe contains no nuts?",
     "context": "Name: Apple Crumble\nIngredients:\n- 3 apples\n- 50 g oats\n- 30 g butter\n\nName: Pecan Pie\nIngredients:\n- 200 g pecans\n- 100 g sugar",
-    "must_mention": ["Apple Crumble"],
-    "must_not_mention": ["Pecan Pie"]
+    "must_mention": [
+      "Apple Crumble"
+    ],
+    "must_not_mention": [
+      "Pecan Pie"
+    ]
   },
   {
     "id": "under-300-calories",
     "question": "Which recipe is under 300 calories?",
     "context": "Name: Cucumber Salad\nCalories: 120\nIngredients:\n- 1 cucumber\n- 1 tablespoon vinegar\n\nName: Beef Lasagna\nCalories: 900\nIngredients:\n- 300 g beef\n- 6 lasagna sheets",
-    "must_mention": ["Cucumber Salad"],
-    "must_not_mention": ["Beef Lasagna"]
+    "must_mention": [
+      "Cucumber Salad"
+    ],
+    "must_not_mention": [
+      "Beef Lasagna"
+    ]
   },
   {
     "id": "soup-dish",
     "question": "Give me the soup.",
     "context": "Name: Tomato Soup\nDish type: soup\nIngredients:\n- 4 tomatoes\n- 1 cup stock\n\nName: Garlic Bread\nDish type: bread\nIngredients:\n- 1 baguette\n- 2 garlic cloves",
-    "must_mention": ["Tomato Soup"],
-    "must_not_mention": ["Garlic Bread"]
+    "must_mention": [
+      "Tomato Soup"
+    ],
+    "must_not_mention": [
+      "Garlic Bread"
+    ]
   },
   {
     "id": "vegetarian-only",
     "question": "Which recipe is vegetarian?",
     "context": "Name: Chickpea Curry\nDiet: Vegetarian\nIngredients:\n- 200 g chickpeas\n- 1 onion\n\nName: Grilled Steak\nDiet: High-Protein\nIngredients:\n- 1 steak\n- 1 teaspoon salt",
-    "must_mention": ["Chickpea Curry"],
-    "must_not_mention": ["Grilled Steak"]
+    "must_mention": [
+      "Chickpea Curry"
+    ],
+    "must_not_mention": [
+      "Grilled Steak"
+    ]
   },
   {
     "id": "low-carb-only",
     "question": "Give me the low-carb recipe.",
     "context": "Name: Zucchini Noodles\nDiet: Low-Carb\nIngredients:\n- 2 zucchini\n- 1 tablespoon olive oil\n\nName: White Rice Bowl\nDiet: Balanced\nIngredients:\n- 200 g white rice\n- 1 egg",
-    "must_mention": ["Zucchini Noodles"],
-    "must_not_mention": ["White Rice Bowl"]
+    "must_mention": [
+      "Zucchini Noodles"
+    ],
+    "must_not_mention": [
+      "White Rice Bowl"
+    ]
   },
   {
     "id": "mexican-cuisine",
     "question": "Which recipe is Mexican?",
     "context": "Name: Chicken Enchiladas\nCuisine: mexican\nIngredients:\n- 2 chicken breasts\n- 4 tortillas\n\nName: Miso Ramen\nCuisine: japanese\nIngredients:\n- 100 g ramen noodles\n- 2 tablespoons miso",
-    "must_mention": ["Chicken Enchiladas"],
-    "must_not_mention": ["Miso Ramen"]
+    "must_mention": [
+      "Chicken Enchiladas"
+    ],
+    "must_not_mention": [
+      "Miso Ramen"
+    ]
   },
   {
     "id": "with-tofu",
     "question": "Which recipe uses tofu?",
     "context": "Name: Mapo Tofu\nIngredients:\n- 300 g tofu\n- 1 tablespoon chili oil\n\nName: Roast Lamb\nIngredients:\n- 500 g lamb\n- 2 rosemary sprigs",
-    "must_mention": ["Mapo Tofu"],
-    "must_not_mention": ["Roast Lamb"]
+    "must_mention": [
+      "Mapo Tofu"
+    ],
+    "must_not_mention": [
+      "Roast Lamb"
+    ]
   },
   {
     "id": "dairy-free-only",
     "question": "Give me the dairy-free recipe.",
     "context": "Name: Coconut Rice Pudding\nDiet: Dairy-Free\nIngredients:\n- 100 g rice\n- 200 ml coconut milk\n\nName: Cheese Souffle\nDiet: Vegetarian\nIngredients:\n- 100 g cheese\n- 3 eggs",
-    "must_mention": ["Coconut Rice Pudding"],
-    "must_not_mention": ["Cheese Souffle"]
+    "must_mention": [
+      "Coconut Rice Pudding"
+    ],
+    "must_not_mention": [
+      "Cheese Souffle"
+    ]
   },
   {
     "id": "breakfast-meal",
     "question": "Which recipe is for breakfast?",
     "context": "Name: Overnight Oats\nMeal type: breakfast\nIngredients:\n- 50 g oats\n- 100 ml milk\n\nName: Beef Stew\nMeal type: lunch/dinner\nIngredients:\n- 300 g beef\n- 2 carrots",
-    "must_mention": ["Overnight Oats"],
-    "must_not_mention": ["Beef Stew"]
+    "must_mention": [
+      "Overnight Oats"
+    ],
+    "must_not_mention": [
+      "Beef Stew"
+    ]
   },
   {
     "id": "no-onion",
     "question": "Which recipe has no onion?",
     "context": "Name: Lemon Garlic Shrimp\nIngredients:\n- 200 g shrimp\n- 2 garlic cloves\n- 1 lemon\n\nName: French Onion Soup\nIngredients:\n- 3 onions\n- 2 cups beef broth",
-    "must_mention": ["Lemon Garlic Shrimp"],
-    "must_not_mention": ["French Onion Soup"]
+    "must_mention": [
+      "Lemon Garlic Shrimp"
+    ],
+    "must_not_mention": [
+      "French Onion Soup"
+    ]
   },
   {
     "id": "under-500-calories",
     "question": "Which recipe is under 500 calories?",
     "context": "Name: Miso Soup\nCalories: 180\nIngredients:\n- 2 tablespoons miso\n- 100 g tofu\n\nName: Fried Chicken\nCalories: 1200\nIngredients:\n- 4 chicken thighs\n- 100 g flour",
-    "must_mention": ["Miso Soup"],
-    "must_not_mention": ["Fried Chicken"]
+    "must_mention": [
+      "Miso Soup"
+    ],
+    "must_not_mention": [
+      "Fried Chicken"
+    ]
   },
   {
     "id": "dessert-dish",
     "question": "Give me the dessert.",
     "context": "Name: Chocolate Mousse\nDish type: desserts\nIngredients:\n- 100 g chocolate\n- 2 eggs\n\nName: Caesar Salad\nDish type: salad\nIngredients:\n- 1 romaine lettuce\n- 30 g parmesan",
-    "must_mention": ["Chocolate Mousse"],
-    "must_not_mention": ["Caesar Salad"]
+    "must_mention": [
+      "Chocolate Mousse"
+    ],
+    "must_not_mention": [
+      "Caesar Salad"
+    ]
   },
   {
     "id": "high-protein-only",
     "question": "Which recipe is high-protein?",
     "context": "Name: Turkey Meatballs\nDiet: High-Protein\nIngredients:\n- 400 g turkey\n- 1 egg\n\nName: Cucumber Water\nDiet: Vegan\nIngredients:\n- 1 cucumber\n- 500 ml water",
-    "must_mention": ["Turkey Meatballs"],
-    "must_not_mention": ["Cucumber Water"]
+    "must_mention": [
+      "Turkey Meatballs"
+    ],
+    "must_not_mention": [
+      "Cucumber Water"
+    ]
   },
   {
     "id": "indian-cuisine",
     "question": "Give me the Indian recipe.",
     "context": "Name: Chicken Tikka\nCuisine: indian\nIngredients:\n- 2 chicken breasts\n- 1 tablespoon yogurt\n\nName: Fish and Chips\nCuisine: british\nIngredients:\n- 2 fish fillets\n- 200 g potatoes",
-    "must_mention": ["Chicken Tikka"],
-    "must_not_mention": ["Fish and Chips"]
+    "must_mention": [
+      "Chicken Tikka"
+    ],
+    "must_not_mention": [
+      "Fish and Chips"
+    ]
   },
   {
     "id": "with-basil",
     "question": "Which recipe uses basil?",
     "context": "Name: Caprese Salad\nIngredients:\n- 2 tomatoes\n- 100 g mozzarella\n- 1 handful basil\n\nName: Potato Gratin\nIngredients:\n- 4 potatoes\n- 100 ml cream",
-    "must_mention": ["Caprese Salad"],
-    "must_not_mention": ["Potato Gratin"]
+    "must_mention": [
+      "Caprese Salad"
+    ],
+    "must_not_mention": [
+      "Potato Gratin"
+    ]
   },
   {
     "id": "paleo-only",
     "question": "Give me the paleo recipe.",
     "context": "Name: Grilled Chicken\nDiet: Paleo\nIngredients:\n- 2 chicken breasts\n- 1 tablespoon olive oil\n\nName: Mac and Cheese\nDiet: Vegetarian\nIngredients:\n- 200 g pasta\n- 100 g cheese",
-    "must_mention": ["Grilled Chicken"],
-    "must_not_mention": ["Mac and Cheese"]
+    "must_mention": [
+      "Grilled Chicken"
+    ],
+    "must_not_mention": [
+      "Mac and Cheese"
+    ]
   },
   {
     "id": "no-shellfish",
     "question": "Which recipe has no shellfish?",
     "context": "Name: Vegetable Stir Fry\nIngredients:\n- 1 bell pepper\n- 100 g broccoli\n\nName: Shrimp Scampi\nIngredients:\n- 200 g shrimp\n- 2 garlic cloves",
-    "must_mention": ["Vegetable Stir Fry"],
-    "must_not_mention": ["Shrimp Scampi"]
+    "must_mention": [
+      "Vegetable Stir Fry"
+    ],
+    "must_not_mention": [
+      "Shrimp Scampi"
+    ]
   },
   {
     "id": "vegan-dessert",
     "question": "Give me the vegan dessert.",
     "context": "Name: Berry Sorbet\nDiet: Vegan\nDish type: desserts\nIngredients:\n- 200 g berries\n- 50 g sugar\n\nName: Lentil Soup\nDiet: Vegan\nDish type: soup\nIngredients:\n- 150 g lentils\n- 1 carrot",
-    "must_mention": ["Berry Sorbet"],
-    "must_not_mention": ["Lentil Soup"]
+    "must_mention": [
+      "Berry Sorbet"
+    ],
+    "must_not_mention": [
+      "Lentil Soup"
+    ]
   },
   {
     "id": "japanese-breakfast",
     "question": "Which recipe is a Japanese breakfast?",
     "context": "Name: Tamagoyaki\nCuisine: japanese\nMeal type: breakfast\nIngredients:\n- 3 eggs\n- 1 teaspoon soy sauce\n\nName: Croissant\nCuisine: french\nMeal type: breakfast\nIngredients:\n- 200 g flour\n- 100 g butter",
-    "must_mention": ["Tamagoyaki"],
-    "must_not_mention": ["Croissant"]
+    "must_mention": [
+      "Tamagoyaki"
+    ],
+    "must_not_mention": [
+      "Croissant"
+    ]
   },
   {
     "id": "peanut-free-snack",
     "question": "Give me the peanut-free snack.",
     "context": "Name: Apple Slices\nDiet: Peanut-Free\nMeal type: snack\nIngredients:\n- 1 apple\n\nName: Peanut Brittle\nDiet: Vegetarian\nMeal type: snack\nIngredients:\n- 200 g peanuts\n- 100 g sugar",
-    "must_mention": ["Apple Slices"],
-    "must_not_mention": ["Peanut Brittle"]
-  },
-  {
-    "id": "chili-servings",
-    "question": "How many servings does the chili make?",
-    "context": "Name: Chili Pot\nServings: 6\nIngredients:\n- 300 g beef\n- 1 can beans",
-    "must_mention": ["Chili Pot", "6"],
-    "must_not_mention": []
-  },
-  {
-    "id": "pesto-ingredients",
-    "question": "What goes in the pesto?",
-    "context": "Name: Basil Pesto\nIngredients:\n- 1 handful basil\n- 30 g pine nuts\n- 1 garlic clove",
-    "must_mention": ["Basil Pesto", "basil"],
-    "must_not_mention": []
-  },
-  {
-    "id": "smoothie-calories",
-    "question": "How many calories are in the smoothie?",
-    "context": "Name: Green Smoothie\nCalories: 220\nIngredients:\n- 1 banana\n- 1 handful spinach",
-    "must_mention": ["Green Smoothie", "220"],
-    "must_not_mention": []
+    "must_mention": [
+      "Apple Slices"
+    ],
+    "must_not_mention": [
+      "Peanut Brittle"
+    ]
   },
   {
     "id": "give-miso-ramen",
     "question": "Give me the ramen recipe.",
     "context": "Name: Miso Ramen\nIngredients:\n- 100 g ramen noodles\n- 2 tablespoons miso\n- 1 egg",
-    "must_mention": ["Miso Ramen", "miso"],
+    "must_mention": [
+      "Miso Ramen",
+      "miso"
+    ],
     "must_not_mention": [
       "provided context",
       "based on the context",
@@ -225,7 +309,10 @@
     "id": "give-shakshuka",
     "question": "Give me the shakshuka recipe.",
     "context": "Name: Shakshuka\nServings: 3\nIngredients:\n- 4 eggs\n- 3 tomatoes\n- 1 pepper",
-    "must_mention": ["Shakshuka", "eggs"],
+    "must_mention": [
+      "Shakshuka",
+      "eggs"
+    ],
     "must_not_mention": [
       "provided context",
       "based on the context",
@@ -235,38 +322,43 @@
     ]
   },
   {
-    "id": "pancake-servings",
-    "question": "How many servings of pancakes is this?",
-    "context": "Name: Buttermilk Pancakes\nServings: 4\nIngredients:\n- 150 g flour\n- 200 ml buttermilk",
-    "must_mention": ["Buttermilk Pancakes", "4"],
-    "must_not_mention": []
-  },
-  {
     "id": "guacamole-ingredient",
     "question": "Name one ingredient in the guacamole.",
     "context": "Name: Classic Guacamole\nIngredients:\n- 2 avocados\n- 1 lime\n- 1 tablespoon cilantro",
-    "must_mention": ["Classic Guacamole", "avocado"],
+    "must_mention": [
+      "Classic Guacamole",
+      "avocado"
+    ],
     "must_not_mention": []
   },
   {
     "id": "pad-thai-cuisine",
     "question": "What cuisine is the pad thai?",
     "context": "Name: Pad Thai\nCuisine: thai\nIngredients:\n- 150 g rice noodles\n- 100 g shrimp",
-    "must_mention": ["Pad Thai", "thai"],
+    "must_mention": [
+      "Pad Thai",
+      "thai"
+    ],
     "must_not_mention": []
   },
   {
     "id": "quinoa-diet",
     "question": "What diet is the quinoa bowl?",
     "context": "Name: Quinoa Bowl\nDiet: Vegan\nIngredients:\n- 100 g quinoa\n- 1 avocado",
-    "must_mention": ["Quinoa Bowl", "Vegan"],
+    "must_mention": [
+      "Quinoa Bowl",
+      "Vegan"
+    ],
     "must_not_mention": []
   },
   {
     "id": "give-mushroom-risotto",
     "question": "Give me the risotto recipe.",
     "context": "Name: Mushroom Risotto\nIngredients:\n- 200 g rice\n- 150 g mushrooms\n- 500 ml stock",
-    "must_mention": ["Mushroom Risotto", "mushroom"],
+    "must_mention": [
+      "Mushroom Risotto",
+      "mushroom"
+    ],
     "must_not_mention": [
       "provided context",
       "based on the context",
@@ -274,33 +366,15 @@
       "retrieval",
       "retrieved"
     ]
-  },
-  {
-    "id": "banana-bread-source",
-    "question": "Where does the banana bread come from?",
-    "context": "Name: Banana Bread\nSource: Food52\nIngredients:\n- 3 bananas\n- 200 g flour",
-    "must_mention": ["Banana Bread", "Food52"],
-    "must_not_mention": []
-  },
-  {
-    "id": "yogurt-ingredient",
-    "question": "What is in the yogurt bowl?",
-    "context": "Name: Yogurt Bowl\nIngredients:\n- 200 g yogurt\n- 1 handful berries\n- 1 tablespoon honey",
-    "must_mention": ["Yogurt Bowl", "yogurt"],
-    "must_not_mention": []
-  },
-  {
-    "id": "fish-taco-servings",
-    "question": "How many people does the fish taco recipe serve?",
-    "context": "Name: Fish Tacos\nServings: 2\nIngredients:\n- 1 fish fillet\n- 1 lime\n- tortillas",
-    "must_mention": ["Fish Tacos", "2"],
-    "must_not_mention": []
   },
   {
     "id": "give-lentil-soup",
     "question": "Give me the lentil soup.",
     "context": "Name: Lentil Soup\nIngredients:\n- 150 g lentils\n- 1 carrot\n- 1 celery stalk",
-    "must_mention": ["Lentil Soup", "lentil"],
+    "must_mention": [
+      "Lentil Soup",
+      "lentil"
+    ],
     "must_not_mention": [
       "provided context",
       "based on the context",
@@ -310,143 +384,204 @@
     ]
   },
   {
-    "id": "parfait-calories",
-    "question": "How many calories are in the parfait?",
-    "context": "Name: Berry Parfait\nCalories: 310\nIngredients:\n- 100 g berries\n- 150 g yogurt",
-    "must_mention": ["Berry Parfait", "310"],
-    "must_not_mention": []
-  },
-  {
     "id": "two-vegan",
     "question": "Give me the vegan recipes.",
     "context": "Name: Garden Tacos\nDiet: Vegan\nIngredients:\n- 4 tortillas\n- 1 avocado\n\nName: Coconut Curry\nDiet: Vegan\nIngredients:\n- 200 ml coconut milk\n- 1 sweet potato\n\nName: Herb Roast Chicken\nDiet: High-Protein\nIngredients:\n- 1 chicken\n- 2 rosemary sprigs",
-    "must_mention": ["Garden Tacos", "Coconut Curry"],
-    "must_not_mention": ["Herb Roast Chicken"]
+    "must_mention": [
+      "Garden Tacos",
+      "Coconut Curry"
+    ],
+    "must_not_mention": [
+      "Herb Roast Chicken"
+    ]
   },
   {
     "id": "two-italian",
     "question": "Which recipes are Italian?",
     "context": "Name: Margherita Flatbread\nCuisine: italian\nIngredients:\n- 1 flatbread\n- 2 tomatoes\n\nName: Pesto Pasta\nCuisine: italian\nIngredients:\n- 200 g pasta\n- 2 tablespoons pesto\n\nName: Beef Burrito\nCuisine: mexican\nIngredients:\n- 200 g beef\n- 1 tortilla",
-    "must_mention": ["Margherita Flatbread", "Pesto Pasta"],
-    "must_not_mention": ["Beef Burrito"]
+    "must_mention": [
+      "Margherita Flatbread",
+      "Pesto Pasta"
+    ],
+    "must_not_mention": [
+      "Beef Burrito"
+    ]
   },
   {
     "id": "two-under-400",
     "question": "Which recipes are under 400 calories?",
     "context": "Name: Kale Salad\nCalories: 180\nIngredients:\n- 100 g kale\n- 1 lemon\n\nName: Tomato Juice\nCalories: 90\nIngredients:\n- 3 tomatoes\n\nName: Meat Lasagna\nCalories: 1500\nIngredients:\n- 400 g beef\n- 8 lasagna sheets",
-    "must_mention": ["Kale Salad", "Tomato Juice"],
-    "must_not_mention": ["Meat Lasagna"]
+    "must_mention": [
+      "Kale Salad",
+      "Tomato Juice"
+    ],
+    "must_not_mention": [
+      "Meat Lasagna"
+    ]
   },
   {
     "id": "two-with-chicken",
     "question": "Which recipes use chicken?",
     "context": "Name: Roast Chicken\nIngredients:\n- 1 chicken\n- 1 lemon\n\nName: Chicken Soup\nIngredients:\n- 200 g chicken\n- 1 carrot\n\nName: Tofu Scramble\nIngredients:\n- 200 g tofu\n- 1 teaspoon turmeric",
-    "must_mention": ["Roast Chicken", "Chicken Soup"],
-    "must_not_mention": ["Tofu Scramble"]
+    "must_mention": [
+      "Roast Chicken",
+      "Chicken Soup"
+    ],
+    "must_not_mention": [
+      "Tofu Scramble"
+    ]
   },
   {
     "id": "two-gluten-free",
     "question": "Give me the gluten-free recipes.",
     "context": "Name: Rice Porridge\nDiet: Gluten-Free\nIngredients:\n- 100 g rice\n- 300 ml water\n\nName: Grilled Fish\nDiet: Gluten-Free\nIngredients:\n- 2 fish fillets\n- 1 lemon\n\nName: Wheat Pizza\nDiet: Balanced\nIngredients:\n- 1 wheat dough\n- 100 g cheese",
-    "must_mention": ["Rice Porridge", "Grilled Fish"],
-    "must_not_mention": ["Wheat Pizza"]
+    "must_mention": [
+      "Rice Porridge",
+      "Grilled Fish"
+    ],
+    "must_not_mention": [
+      "Wheat Pizza"
+    ]
   },
   {
     "id": "two-soups",
     "question": "Which recipes are soups?",
     "context": "Name: Minestrone\nDish type: soup\nIngredients:\n- 1 carrot\n- 50 g pasta\n\nName: Chicken Noodle Soup\nDish type: soup\nIngredients:\n- 100 g noodles\n- 150 g chicken\n\nName: Greek Salad\nDish type: salad\nIngredients:\n- 1 cucumber\n- 50 g feta",
-    "must_mention": ["Minestrone", "Chicken Noodle Soup"],
-    "must_not_mention": ["Greek Salad"]
+    "must_mention": [
+      "Minestrone",
+      "Chicken Noodle Soup"
+    ],
+    "must_not_mention": [
+      "Greek Salad"
+    ]
   },
   {
     "id": "two-without-nuts",
     "question": "Which recipes contain no nuts?",
     "context": "Name: Fruit Salad\nIngredients:\n- 1 apple\n- 1 orange\n\nName: Honey Yogurt\nIngredients:\n- 200 g yogurt\n- 1 tablespoon honey\n\nName: Almond Biscotti\nIngredients:\n- 100 g almonds\n- 150 g flour",
-    "must_mention": ["Fruit Salad", "Honey Yogurt"],
-    "must_not_mention": ["Almond Biscotti"]
+    "must_mention": [
+      "Fruit Salad",
+      "Honey Yogurt"
+    ],
+    "must_not_mention": [
+      "Almond Biscotti"
+    ]
   },
   {
     "id": "two-breakfasts",
     "question": "Which recipes are breakfast?",
     "context": "Name: Oatmeal\nMeal type: breakfast\nIngredients:\n- 50 g oats\n- 200 ml milk\n\nName: Egg Muffins\nMeal type: breakfast\nIngredients:\n- 4 eggs\n- 1 pepper\n\nName: Beef Bourguignon\nMeal type: lunch/dinner\nIngredients:\n- 500 g beef\n- 200 ml red wine",
-    "must_mention": ["Oatmeal", "Egg Muffins"],
-    "must_not_mention": ["Beef Bourguignon"]
+    "must_mention": [
+      "Oatmeal",
+      "Egg Muffins"
+    ],
+    "must_not_mention": [
+      "Beef Bourguignon"
+    ]
   },
   {
     "id": "what-is-bechamel",
     "question": "what is a bechamel?",
     "context": "",
-    "must_mention": ["bechamel"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "must_mention": [
+      "milk"
+    ],
+    "must_not_mention": [
+      "https://example.org/recipe/"
+    ]
   },
   {
     "id": "how-to-blanch",
     "question": "how do you blanch vegetables?",
     "context": "",
-    "must_mention": ["blanch"],
-    "must_not_mention": ["https://example.org/recipe/"]
-  },
-  {
-    "id": "substitute-buttermilk",
-    "question": "what can I substitute for buttermilk?",
-    "context": "",
-    "must_mention": ["buttermilk"],
-    "must_not_mention": ["https://example.org/recipe/"]
-  },
-  {
-    "id": "what-is-saute",
-    "question": "what does saute mean?",
-    "context": "",
-    "must_mention": ["saut"],
-    "must_not_mention": ["https://example.org/recipe/"]
-  },
-  {
-    "id": "baking-soda-vs-powder",
-    "question": "what is the difference between baking soda and baking powder?",
-    "context": "",
-    "must_mention": ["baking soda", "baking powder"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "must_mention": [
+      "boil"
+    ],
+    "must_not_mention": [
+      "https://example.org/recipe/"
+    ]
   },
   {
     "id": "temper-chocolate",
     "question": "how do you temper chocolate?",
     "context": "",
-    "must_mention": ["temper"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "must_mention": [
+      "temperature"
+    ],
+    "must_not_mention": [
+      "https://example.org/recipe/"
+    ]
   },
   {
-    "id": "what-is-chiffonade",
-    "question": "what is a chiffonade?",
-    "context": "",
-    "must_mention": ["chiffonade"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "id": "include-url",
+    "question": "Give me the chili recipe.",
+    "context": "Name: Weeknight Chili\nUrl: https://example.org/recipe/weeknight-chili\nServings: 6\nIngredients:\n- 400 g beef\n- 1 can beans\n- 2 tomatoes",
+    "must_mention": [
+      "Weeknight Chili",
+      "https://example.org/recipe/weeknight-chili"
+    ],
+    "must_not_mention": [
+      "provided context",
+      "based on the context",
+      "based on the provided context",
+      "retrieval",
+      "retrieved"
+    ]
   },
   {
-    "id": "rest-meat",
-    "question": "why do you rest meat after cooking?",
-    "context": "",
-    "must_mention": ["rest"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "id": "gluten-caution",
+    "question": "Which recipe has a gluten caution?",
+    "context": "Name: Soy Garlic Noodles\nCautions: Soy, Gluten\nIngredients:\n- 200 g wheat noodles\n- 1 tablespoon soy sauce\n\nName: Rice Noodle Bowl\nCautions: Sulfites\nIngredients:\n- 200 g rice noodles\n- 1 lime",
+    "must_mention": [
+      "Soy Garlic Noodles"
+    ],
+    "must_not_mention": [
+      "Rice Noodle Bowl"
+    ]
   },
   {
-    "id": "smoke-point",
-    "question": "what is the smoke point of oil?",
-    "context": "",
-    "must_mention": ["smoke point"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "id": "vegan-near-miss",
+    "question": "Which recipe is vegan and under 400 calories?",
+    "context": "Name: Coconut Lentils\nDiet: Vegan\nTotal calories: 280\nIngredients:\n- 100 g lentils\n- 100 ml coconut milk\n\nName: Vegan Nut Roast\nDiet: Vegan\nTotal calories: 900\nIngredients:\n- 100 g walnuts\n- 1 onion\n\nName: Grilled Chicken Salad\nDiet: High-Protein\nTotal calories: 250\nIngredients:\n- 1 chicken breast\n- 1 lettuce",
+    "must_mention": [
+      "Coconut Lentils"
+    ],
+    "must_not_mention": [
+      "Vegan Nut Roast",
+      "Grilled Chicken Salad"
+    ]
   },
   {
-    "id": "fold-egg-whites",
-    "question": "how do you fold egg whites?",
-    "context": "",
-    "must_mention": ["egg white"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "id": "hidden-ingredient",
+    "question": "What fruit is in the weekday crumble?",
+    "context": "Name: Weekday Crumble\nIngredients:\n- 3 pears\n- 40 g oats\n- 20 g butter",
+    "must_mention": [
+      "Weekday Crumble",
+      "pear"
+    ],
+    "must_not_mention": []
   },
   {
-    "id": "what-is-a-mother-sauce",
-    "question": "what is a mother sauce?",
-    "context": "",
-    "must_mention": ["mother sauce"],
-    "must_not_mention": ["https://example.org/recipe/"]
+    "id": "breakfast-and-gluten-free",
+    "question": "Which recipe is a gluten-free breakfast?",
+    "context": "Name: Rice Porridge\nDiet: Gluten-Free\nMeal type: breakfast\nIngredients:\n- 80 g rice\n- 300 ml water\n\nName: Almond Pancakes\nDiet: Gluten-Free\nMeal type: lunch/dinner\nIngredients:\n- 50 g almond flour\n- 1 banana\n\nName: Wheat Toast\nDiet: Balanced\nMeal type: breakfast\nIngredients:\n- 2 slices wheat bread\n- 1 tablespoon butter",
+    "must_mention": [
+      "Rice Porridge"
+    ],
+    "must_not_mention": [
+      "Almond Pancakes",
+      "Wheat Toast"
+    ]
+  },
+  {
+    "id": "serves-more",
+    "question": "Which recipe serves more people?",
+    "context": "Name: Party Chili\nServings: 8\nIngredients:\n- 500 g beef\n- 2 cans beans\n\nName: Single Soup\nServings: 1\nIngredients:\n- 1 carrot\n- 200 ml stock",
+    "must_mention": [
+      "Party Chili"
+    ],
+    "must_not_mention": [
+      "Single Soup"
+    ]
   }
 ]

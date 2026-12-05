@@ -1,16 +1,76 @@
-UI: http://localhost:8080 with `docker compose up`.
+# Recipe RAG
 
-While the API is in devmode below, run the UI from `web/` with `npm run dev`. Vite proxies `/ask`, `/search`, and `/graph` to `API_PROXY_TARGET` (default `http://localhost:8000`).
+Recipe RAG, A RAG system for finding recipes. 
 
-devmode:
+A question can name a dish, or it can state constraints such as ingredients, cuisine, diet, and a calorie limit. The API retrieves matching recipes and writes an answer that cites them.
 
-```
-docker compose stop api
-docker compose run --rm --service-ports -e WATCHFILES_FORCE_POLLING=true -v "$PWD/api:/app" api uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-```
+The collection lives in two stores that share the same recipe IRIs. 
 
-Run both evals (retrieval, then generation). Qdrant and Fuseki need to be up. The script loads `.env` and, outside Docker, uses the published localhost ports.
+- Qdrant holds a vector for each recipe name and ingredient list. 
+- Apache Jena Fuseki holds a knowledge graph of recipes, ingredients, nutrition, cuisines, meal types, diets, and cautions. The graph is built from `data/recipes.csv` and checked against the SHACL shapes in `data/ontology/` before it is loaded.
 
-```
-sh api/eval/run.sh
-```
+## Dataset
+
+This project uses DataHive's [Recipes with Nutrition](https://huggingface.co/datasets/datahiveai/recipes-with-nutrition) dataset, a collection of 39,447 recipes with ingredients, nutritional information, cuisine and meal classifications, diet labels, and source URLs. The dataset is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+For demonstrations, the repository includes a prepared 250-recipe knowledge
+graph and vector sample in `data/sample/`.
+
+## System architecture
+
+| Service  | Role                                                                    | Default URL           |
+| -------- | ----------------------------------------------------------------------- | --------------------- |
+| `web`    | React UI. In Compose, nginx serves the build.                           | http://localhost:8080 |
+| `api`    | Ask, search, graph lookup, health, and eval reports.                    | http://localhost:8000 |
+| `qdrant` | Vector index. Each point payload stores `recipe_iri` and `recipe_name`. | http://localhost:6333 |
+| `fuseki` | SPARQL store. The recipe graph is `https://example.org/graph/recipes`.  | http://localhost:3030 |
+
+The API embeds queries locally with `BAAI/bge-small-en-v1.5`. Chat completions go to [DTU CampusAI](https://api.campusai.compute.dtu.dk/v1). The default chat model is `chat` with reasoning turned off.
+
+Recipe IRIs are deterministic. A recipe with a URL is identified by a hash of that URL, so the vector index and the graph point at the same resource.
+
+## API description
+
+Interactive docs are at http://localhost:8000/docs once the API is running.
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `GET` | `/` | Service name, status, embedding model, and chat model. |
+| `GET` | `/health` | Pings Qdrant and Fuseki. Returns `503` when either check fails. |
+| `GET` | `/ask?q=` | Runs the RAG pipeline. Returns the answer, the tool calls, and a timing trace. |
+| `GET` | `/search?q=&limit=` | Embeds `q` and returns the nearest recipes (`recipe_iri`, `recipe_name`, `score`). `limit` is 1–50, default 10. |
+| `GET` | `/graph/resolve?iri=` | Loads one recipe from Fuseki: name, URL, servings, calories, ingredients, cuisine, meal type, dish type, diet, and cautions. |
+| `GET` | `/eval/reports` | Latest retrieval and generation eval reports, joined with their case files. |
+| `GET` | `/test?text=` | Embeds `text` and returns the vector. Used to check the embedder. |
+
+`/ask` is the only route that calls the language model to choose tools and write an answer. `/search` is vector search only. The UI search box calls `/search`, then `/graph/resolve` for each hit.
+
+## How the RAG system works
+
+`GET /ask` runs four steps.
+
+**1. Choose tools.** The chat model sees the question and two tools.
+
+- `search_recipes` embeds a dish name or a short description and searches Qdrant. Each hit is loaded from Fuseki and turned into text (name, URL, ingredients, labels, score).
+- `query_recipes` turns structured filters into SPARQL. Filters cover ingredients, excluded ingredients, cuisine, meal type, dish type, diet, excluded cautions, and a maximum calorie total for the whole recipe. Every supplied filter must match. Results are ranked by how closely labels match the terms, then loaded from Fuseki the same way.
+
+The model calls `search_recipes` for a dish name or a loose description, `query_recipes` when the question states ingredients, a cuisine, a meal or dish type, a diet, a caution, or a calorie limit, and both when a dish name comes with a hard constraint. A question that needs no recipes gets no tool call. The prompt assumes a main course unless the question names another meal type.
+
+**2. Retrieve.** Each tool call runs against Qdrant, Fuseki, or both. Tool arguments, the SPARQL text when there is one, and step timings are kept for the debug view.
+
+**3. Condense.** After retrive, a second model call judges the retrived text it. It copies the best matching, including the URL and every field, and keeps the best recipes. If the text is not good enough, it replies `Not enough information` and the answer is generated with an empty context.
+
+**4. Answer.** A final model call writes one reply from the question and its context. It starts with the answer, uses only the recipes that fit, and includes each recipe URL with a short description. With no recipes in the context, it does not invent one.
+
+The response trace records tool-selection time, retrieval time, the condense pass, generation time, context size, and token counts.
+
+# HOW TO RUN
+
+There are two ways to run the app:
+
+1. **[Sample version (recommended)](docs/sample_app.md)** — loads 250 prepared
+   recipes using Docker only. No Python installation or dataset download is
+   required.
+2. **[Full dataset](docs/full_app.md)** — builds the graph and embeddings for
+   all 39,447 recipes. This requires Python, the source dataset, more disk
+   space, and significantly more setup time.

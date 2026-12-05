@@ -6,8 +6,15 @@ import pyarrow.parquet as pq
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-VECTORS_PATH = PROJECT_ROOT / "data" / "vectors" / "recipes.parquet"
+DEFAULT_VECTORS_PATH = (
+    Path(__file__).resolve().parent / "../../data/vectors/recipes.parquet"
+).resolve()
+VECTORS_PATH = Path(
+    os.environ.get(
+        "VECTORS_PATH",
+        DEFAULT_VECTORS_PATH,
+    )
+)
 COLLECTION = "recipes"
 BATCH_SIZE = 256
 

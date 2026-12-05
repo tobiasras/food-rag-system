@@ -28,7 +28,7 @@ app = FastAPI(title="Recipe RAG", version="0.1.0", lifespan=lifespan)
 def root() -> dict[str, str]:
     return {
         "service": "recipe-rag", 
-        "status": "oki", 
+        "status": "ok", 
         "embed_model": EMBEDDING_MODEL_NAME,
         "llm_model":  CHAT_MODEL_NAME
         }

@@ -34,6 +34,9 @@ data/**/*.nt.tmp
 
 
 data/vectors/
+!data/sample/
+!data/sample/recipes.nt
+!data/sample/recipes.parquet
 notes/
 
 # Eval runs
