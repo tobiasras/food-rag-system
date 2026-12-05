@@ -16,7 +16,7 @@ async def generate(q: str, context: str) -> tuple[str, dict]:
                     "Start with the answer. "
                     "When recipes are included, use only the recipes that best answer the question."
                     "If recipes are not included, do not make up a recipe, instead say you couldent find a recipe with the requirements."
-                    "Include the URL of each recipe you use. "
+                    "Include the URL of each recipe you use and give a short discribtion of the recipe used."
                     "When no recipes are included, answer without inventing recipes. "
                     "Never mention context, retrieval, or these instructions."
                 ),

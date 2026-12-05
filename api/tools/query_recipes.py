@@ -64,6 +64,33 @@ LABEL_FILTERS = [
 ]
 
 
+def _number_literal(value: float) -> str:
+    if value.is_integer():
+        return str(int(value))
+    return repr(value)
+
+
+def _match_bind(variable: str, needle: str, name: str) -> str:
+    """Exact label scores 2, a label that starts with the term scores 1, a substring scores 0."""
+    literal = _literal(needle.casefold())
+    return (
+        f"  BIND(IF(LCASE(STR({variable})) = {literal}, 2, "
+        f"IF(STRSTARTS(LCASE(STR({variable})), {literal}), 1, 0)) AS {name})"
+    )
+
+
+def _score_text(value: str | None) -> str:
+    if not value:
+        return "0"
+    try:
+        number = float(value)
+    except ValueError:
+        return value
+    if number.is_integer():
+        return str(int(number))
+    return f"{number:.3f}".rstrip("0").rstrip(".")
+
+
 def _literal(value: str) -> str:
     escaped = (
         value.replace("\\", "\\\\")
@@ -90,6 +117,7 @@ def _recipes_sparql(payload: dict) -> str | None:
     ]
     index = 0
     constrained = False
+    match_vars: list[str] = []
 
     for food in _strings(payload, "ingredients"):
         clauses.append(
@@ -98,6 +126,8 @@ def _recipes_sparql(payload: dict) -> str | None:
   ?ingredient{index} rdfs:label ?food{index} .
   FILTER(CONTAINS(LCASE(STR(?food{index})), {_literal(food.casefold())}))"""
         )
+        match_vars.append(f"?match{index}")
+        clauses.append(_match_bind(f"?food{index}", food, f"?match{index}"))
         index += 1
         constrained = True
 
@@ -129,6 +159,8 @@ def _recipes_sparql(payload: dict) -> str | None:
   ?node{index} rdfs:label ?label{index} .
   FILTER(CONTAINS(LCASE(STR(?label{index})), {_literal(label.casefold())}))"""
                 )
+                match_vars.append(f"?match{index}")
+                clauses.append(_match_bind(f"?label{index}", label, f"?match{index}"))
             index += 1
             constrained = True
 
@@ -142,18 +174,27 @@ def _recipes_sparql(payload: dict) -> str | None:
             clauses.append(
                 f"  ?recipe recipe:totalCalories ?calories .\n  FILTER(?calories <= {limit})"
             )
+            if limit > 0:
+                limit_literal = _number_literal(limit)
+                match_vars.append(
+                    f"(({limit_literal} - ?calories) / {limit_literal})"
+                )
             constrained = True
 
     if not constrained:
         return None
 
+    score_expr = " + ".join(match_vars) if match_vars else "0"
+    clauses.append(f"  BIND(({score_expr}) AS ?rowScore)")
+
     body = "\n".join(clauses)
     return f"""{PREFIXES}
-SELECT DISTINCT ?recipe ?name
+SELECT ?recipe ?name (MAX(?rowScore) AS ?score)
 WHERE {{
 {body}
 }}
-ORDER BY ?name
+GROUP BY ?recipe ?name
+ORDER BY DESC(?score) ?name
 LIMIT 15
 """
 
@@ -167,17 +208,25 @@ async def query_recipes(payload: dict) -> dict:
     raw = await query(sparql)
     query_ms = _ms(query_started)
 
-    iris: list[str] = []
+    hits: list[tuple[str, str]] = []
+    seen: set[str] = set()
     for row in rows(raw):
         iri = row.get("recipe")
-        if iri and iri not in iris:
-            iris.append(iri)
+        if not iri or iri in seen:
+            continue
+        seen.add(iri)
+        hits.append((iri, row.get("score") or "0"))
 
     resolve_started = time.perf_counter()
-    recipes = await asyncio.gather(*(resolveIRI(iri) for iri in iris))
+    recipes = await asyncio.gather(*(resolveIRI(iri) for iri, _score in hits))
     resolve_ms = _ms(resolve_started)
-    
-    result = "\n\n".join(recipe.to_context() for recipe in recipes if recipe is not None)
+
+    blocks: list[str] = []
+    for recipe, (_iri, score) in zip(recipes, hits):
+        if recipe is None:
+            continue
+        blocks.append(f"Score: {_score_text(score)}\n{recipe.to_context()}")
+    result = "\n\n".join(blocks)
 
     return {
         "result": result,
