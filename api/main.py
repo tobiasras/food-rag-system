@@ -36,13 +36,6 @@ def root() -> dict[str, str]:
         }
     
 
-@app.get("/test")
-async def test(text):
-    """Embed text and return its vector for embedder diagnostics."""
-    vector = await embed(text)    
-    return {"text": text, "size": len(vector), "vector": vector}
-
-
 app.include_router(healthRoutes)
 app.include_router(searchRoutes)
 app.include_router(askRoutes)

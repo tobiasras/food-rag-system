@@ -41,7 +41,6 @@ Interactive docs are at http://localhost:8000/docs once the API is running.
 | `GET` | `/search?q=&limit=` | Embeds `q` and returns the nearest recipes (`recipe_iri`, `recipe_name`, `score`). `limit` is 1–50, default 10. |
 | `GET` | `/graph/resolve?iri=` | Loads one recipe from Fuseki: name, URL, servings, calories, ingredients, cuisine, meal type, dish type, diet, and cautions. |
 | `GET` | `/eval/reports` | Latest retrieval and generation eval reports, joined with their case files. |
-| `GET` | `/test?text=` | Embeds `text` and returns the vector. Used to check the embedder. |
 
 `/ask` is the only route that calls the language model to choose tools and write an answer. `/search` is vector search only. The UI search box calls `/search`, then `/graph/resolve` for each hit.
 
